@@ -1,0 +1,38 @@
+spring.application.name=Modulo-FuenteProxy
+server.port=8083
+
+management.endpoints.web.exposure.include=*
+
+###############################
+# CONFIGS SOBRE BASE DE DATOS #
+###############################
+
+# Conexión a Railway
+# Host: metro.proxy.rlwy.net | Puerto: 37204
+spring.datasource.url=jdbc:mysql://metro.proxy.rlwy.net:37204/ddsi_2025_metamapa_proxy?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true
+
+spring.datasource.username=root
+# Contraseña de Railway
+spring.datasource.password=NQCvQEOLHHQOTMrldikdDdTNHXPNPEwE
+
+spring.datasource.driver-class-name=com.mysql.cj.jdbc.Driver
+
+# --- HIBERNATE ---
+spring.jpa.show-sql=true
+spring.jpa.properties.hibernate.format_sql=true
+spring.jpa.properties.hibernate.dialect=org.hibernate.dialect.MySQL8Dialect
+
+spring.jpa.hibernate.ddl-auto=create-drop
+
+
+#####################
+### APIS EXTERNAS ###
+#####################
+
+# DDSI
+url-api-ddsi=https://api-ddsi.disilab.ar/public/api
+email=ddsi@gmail.com
+password=ddsi2025*
+
+# METAMAPA
+url-api-metamapa=http://localhost:8080

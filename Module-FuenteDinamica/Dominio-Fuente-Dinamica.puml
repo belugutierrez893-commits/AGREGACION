@@ -1,0 +1,19 @@
+@startuml
+'https://plantuml.com/class-diagram
+
+class Hecho {
+    + Long id
+    + String titulo
+    + String descripcion
+    + String categoria
+    + String path
+    + String origen
+    + Double longitud
+    + Double latitud
+    + LocalDate fechaCarga
+    + Long id_Usuario
+    + LocalDate fechaAcontecimiento
+    + boolean eliminado
+}
+
+@enduml

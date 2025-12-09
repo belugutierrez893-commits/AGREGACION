@@ -1,0 +1,25 @@
+spring.application.name=Module-Estadisticas
+server.port=8082
+
+# acordate de correr el servicio mysql98
+spring.datasource.url=jdbc:mysql://localhost:3306/ddsi_2025_metamapa_agregacion?useSSL=false&serverTimezone=UTC&createDatabaseIfNotExist=true
+spring.datasource.username=root
+spring.datasource.password=admin
+spring.datasource.driver-class-name=com.mysql.cj.jdbc.Driver
+
+spring.jpa.show-sql=true
+spring.jpa.properties.hibernate.format_sql=true
+spring.jpa.properties.hibernate.dialect=org.hibernate.dialect.MySQL8Dialect
+
+# none --> No realiza ninguna acción sobre el esquema. Ideal para producción.
+# validate --> Verifica que el esquema existente coincida con las entidades. No lo modifica.
+# update --> Actualiza el esquema para que coincida con las entidades. No borra datos.
+# create --> Crea el esquema desde cero cada vez que se inicia la app. Borra datos previos.
+# create-drop --> Igual que create, pero además elimina el esquema al cerrar la app.
+spring.jpa.hibernate.ddl-auto=create-drop
+
+
+spring.servlet.multipart.enabled=true
+
+scheduled.cron=0 0/5 * * *
+

@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html  lang="es" xmlns:th="http://www.thymeleaf.org" th:replace="~{Layout/Layout ::html}" >
+
+    <!-- Fragment CSS específico -->
+    <th:block th:fragment="headExtra">
+        <link rel="stylesheet" th:href="@{/css/404.css}">
+    </th:block>
+
+    <!-- Contenido principal -->
+    <th:block th:fragment="contenido">
+        <main class="not-found-body">
+            <img th:src="@{/media/404Logo.png}" class="not-found-logo" alt="not found logo">
+            <img th:src="@{/media/404Text.png}" class="not-found-heading" alt="not found heading that says: Not Found">
+
+            <p th:text="${mensaje} ?:'El recurso solicitado no se encuentra disponible o no existe.'" class="not-found-text"></p>
+
+            <button class="btn btn-primary" style="background-color: #147aef; margin-top:20px; width:170px; font-size:20px;" th:onclick="|window.location.href='@{/home}'|">
+                Volver al Inicio
+            </button>
+
+        </main>
+    </th:block>
+
+</html>

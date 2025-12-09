@@ -1,0 +1,103 @@
+        .settings-label {
+            font-weight: 500;
+            color: #212529;
+        }
+        .help-text {
+            font-size: 0.875rem;
+            color: #6c757d;
+            margin-top: 0.25rem;
+        }
+        .section-divider {
+            border-top: 1px solid #dee2e6;
+            margin: 2rem 0;
+        }
+
+/* ======== MODAL MAPA ======== */
+.modal-mapa {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(0, 0, 0, 0.45);
+    display: none;        /* SIEMPRE invisible hasta que se abra */
+    justify-content: center;
+    align-items: center;
+    z-index: 5000;         /* MÁS QUE BOOTSTRAP */
+}
+
+.modal-mapa.flex {
+    display: flex !important;
+}
+
+.modal-mapa-contenido {
+    background: white;
+    padding: 20px;
+    width: 85%;
+    max-width: 900px;
+    border-radius: 12px;
+    box-shadow: 0px 0px 15px rgba(0, 0, 0, 0.55);
+    position: relative;
+}
+
+.cerrar-mapa {
+    position: absolute;
+    right: 20px;
+    top: 10px;
+    font-size: 32px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.btn-confirmar-ubicacion {
+    margin-top: 25px;
+    width: 100%;
+    padding: 14px;
+    font-size: 18px;
+    background: #0077ff;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+#mapHechos {
+    height: 400px;
+    width: 100%;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+/*Estilso para multimedia*/
+.multimedia-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.media-item {
+    width: 140px;
+    padding: 8px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    text-align: center;
+    background: #fafafa;
+}
+
+.media-preview {
+    width: 100%;
+    max-height: 100px;
+    object-fit: cover;
+    border-radius: 6px;
+}
+
+.media-generic {
+    display: block;
+    font-size: 14px;
+    margin-top: 6px;
+}
+
+.media-item .btn-danger {
+    width: 100%;
+    font-size: 12px;
+}

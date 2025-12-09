@@ -1,0 +1,9 @@
+<component name="ProjectRunConfigurationManager">
+  <configuration default="false" name="EstadisticasApplication" type="SpringBootApplicationConfigurationType" factoryName="Spring Boot" nameIsGenerated="true">
+    <module name="Module-Estadisticas" />
+    <option name="SPRING_BOOT_MAIN_CLASS" value="ar.utn.ba.ddsi.grupo24.MetaMapa.Estadisticas.EstadisticasApplication" />
+    <method v="2">
+      <option name="Make" enabled="true" />
+    </method>
+  </configuration>
+</component>

@@ -1,0 +1,5 @@
+package ar.utn.ba.ddsi.grupo24.repositories;
+
+public interface IHechosEliminadosRepository {
+    boolean estaEliminado(String titulo, String descripcion);
+}

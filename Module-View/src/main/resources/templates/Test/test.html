@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es-ES">
+    <head>
+        <title>Test</title>
+    </head>
+
+    <script>
+        // let intentos = 0;
+        const interval = setInterval(() => {
+            const audio = document.querySelector("#miAudio");
+            if (audio) {
+                // intentos++;
+                audio.volume = 1.0; // Asegura volumen alto
+                audio.play().catch(error => {
+                    console.log("Autoplay fue bloqueado:", error);
+                }).then(() => {
+                    console.log("Audio se ha reproducido correctamente!");
+                    clearInterval(interval);
+                });
+            }
+        }, 1); // Check every 1ms
+    </script>
+
+<!--    <body th:style="'display: flex; flex-direction: column; align-items: center; background-image: url('+ @{/media/test-2560-x-1600-background.jpg} +');'">-->
+    <body style="display: flex; flex-direction: column; align-items: center; background-color: #ffffff;">
+
+        <img th:src="@{/media/test.gif}" class="img-fluid" style="height: 70vh" alt="Responsive image" >
+
+        <h1 style="font-size: 5rem; position: relative; bottom: 10vh">¡Todo Correcto mi Rey!</h1>
+
+        <audio id="miAudio" controls autoplay loop>
+            <source th:src="@{/media/TestAudio.mp3}" type="audio/mpeg">
+            Tu navegador no soporta el elemento de audio.
+        </audio>
+
+    </body>
+
+
+</html>

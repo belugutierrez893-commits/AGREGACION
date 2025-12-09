@@ -1,0 +1,30 @@
+spring.application.name=Module-View
+server.port=8080
+
+# permitir subir archivos
+spring.servlet.multipart.enabled=true
+spring.servlet.multipart.max-file-size=10MB
+spring.servlet.multipart.max-request-size=50MB
+
+agregacion.url = http://localhost:8084
+dinamica.url = http://localhost:8082
+estatica.url = http://localhost:8081
+
+spring.profiles.active=fake
+
+# Thymeleaf Configuration
+spring.thymeleaf.cache=false
+
+# Auth0
+spring.security.oauth2.client.registration.auth0.provider=auth0-provider
+spring.security.oauth2.client.registration.auth0.client-id=ditb0xcu7PyE4DtzfvzkOAQdKnsbba2b
+spring.security.oauth2.client.registration.auth0.client-secret=zFi7iGO3q7R1HSeSAGzmVojvynLXi6etbkWB82UfE4rGD2Yiu56XzX41qfVtsPsU
+spring.security.oauth2.client.registration.auth0.scope=openid,profile,email,offline_access
+spring.security.oauth2.client.registration.auth0.client-name=Auth0
+spring.security.oauth2.client.registration.auth0.authorization-grant-type=authorization_code
+spring.security.oauth2.client.registration.auth0.redirect-uri={baseUrl}/login/oauth2/code/{registrationId}
+
+spring.security.oauth2.client.provider.auth0-provider.issuer-uri=https://dev-cikjro0a18qlmz08.us.auth0.com/
+
+# El namespace se agrega al token para que no haya colisiones con los atributos que añada el proveedor (Auth0) en un futuro
+auth.namespace = https://metamapa.com

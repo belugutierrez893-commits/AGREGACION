@@ -1,0 +1,101 @@
+@startuml
+' ========================================================
+' Diagrama de Casos de Uso — MetaMapa
+' ========================================================
+' Los actores están a la izquierda
+' Los casos de uso agrupados a la derecha
+' ========================================================
+
+left to right direction
+
+
+' === Actores principales ===
+actor "Visualizador" as Vis
+actor "Contribuyente Anónimo" as ContribAnon
+actor "Contribuyente Registrado" as ContribReg
+actor "Administrador" as Admin
+
+' === Herencia de roles ===
+ContribAnon --|> Vis
+ContribReg --|> ContribAnon
+Admin --|> ContribReg
+
+' === Caso incluido de autenticación ===
+(Autenticar Usuario) as (auth)
+
+' ========================================================
+' Agrupación de Casos de Uso
+' ========================================================
+
+rectangle "Casos de Uso" {
+
+  rectangle "Exploración y Visualización Pública" as exploracion {
+    (Explorar página principal) as (landingp)
+    (Ver detalles de un hecho) as (verhecho)
+    (Ver colecciones disponibles) as (vercolec)
+    (Filtrar hechos dentro de una colección) as (filtrarhechos)
+    (Alternar modo curado / irrestricto) as (alternar)
+    (Solicitar eliminación de un hecho) as (solideelim)
+  }
+
+  rectangle "Contribución de Hechos" as contribucion {
+    (Subir nuevos hechos) as (subirhechos)
+    (Editar hechos creados en los últimos 7 días) as (editarhecho)
+  }
+
+  rectangle "Gestión Administrativa" as administracion {
+    (Ver Panel de Control) as (panel)
+    (Gestionar colecciones) as (gestcolec)
+    (Configurar fuentes de colección) as (configfuentes)
+    (Configurar algoritmo de consenso) as (configalg)
+    (Revisar hechos enviados) as (revhechos)
+    (Revisar solicitudes de eliminación) as (revsolis)
+    (Importar hechos desde archivo CSV) as (importcsv)
+  }
+
+}
+
+' ========================================================
+' Relaciones entre actores y casos
+' ========================================================
+
+' --- Público general ---
+Vis --> (landingp)
+Vis --> (verhecho)
+Vis --> (vercolec)
+Vis --> (filtrarhechos)
+Vis --> (alternar)
+Vis --> (solideelim)
+
+' --- Contribuyentes ---
+ContribAnon --> (subirhechos)
+ContribAnon --> (solideelim)
+
+ContribReg --> (subirhechos)
+ContribReg --> (editarhecho)
+ContribReg --> (solideelim)
+
+' --- Administración ---
+Admin --> (panel)
+Admin --> (gestcolec)
+Admin --> (configfuentes)
+Admin --> (configalg)
+Admin --> (revhechos)
+Admin --> (revsolis)
+Admin --> (importcsv)
+
+' ========================================================
+' Inclusiones de autenticación
+' ========================================================
+(subirhechos) --> (auth) : <<include>>
+(editarhecho) --> (auth) : <<include>>
+(solideelim) --> (auth) : <<include>>
+(panel) --> (auth) : <<include>>
+(gestcolec) --> (auth) : <<include>>
+(configfuentes) --> (auth) : <<include>>
+(configalg) --> (auth) : <<include>>
+(revhechos) --> (auth) : <<include>>
+(revsolis) --> (auth) : <<include>>
+(importcsv) --> (auth) : <<include>>
+
+@enduml

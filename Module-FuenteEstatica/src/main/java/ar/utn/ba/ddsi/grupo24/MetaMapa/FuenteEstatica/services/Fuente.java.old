@@ -1,0 +1,57 @@
+package ar.utn.ba.ddsi.grupo24.MetaMapa.FuenteEstatica.services;
+import entities.models.FuenteEstatica.MetaMapa.ar.utn.ba.ddsi.grupo24.MetaMapa.FuenteProxy.Hecho;
+import impl.lectores.services.FuenteEstatica.MetaMapa.ar.utn.ba.ddsi.grupo24.MetaMapa.FuenteProxy.LectorCSV;
+import lombok.Getter;
+import org.jetbrains.annotations.NotNull;
+import org.springframework.beans.factory.annotation.Value;
+
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
+import java.nio.file.attribute.FileTime;
+import java.util.List;
+
+@Getter
+public class Fuente { // TODO: se puede llevar su funcionalidad hacia FuenteService.
+    @Value("${fuente.estatica.soporta}") // TODO no funciona con variables static final
+    private static final String[] soporteArchivos = new String[]{".csv"};
+    private final Path archivoPath;
+    private FileTime ultimaModificacion;
+    private final ExtractorHechos extractor;
+
+    public Fuente(@NotNull Path fuentePath) throws IOException {
+        if (!soportaArchivo(fuentePath)) {
+            throw new RuntimeException("Ingresa un archivo soportado!");
+        }
+        this.archivoPath = fuentePath;
+        this.extractor = new ExtractorHechos(new ArchivoExtensionCSV(fuentePath));
+    }
+
+//    private static String obtenerExtension(Path archivoPath) {
+//        return Arrays.stream(archivoPath.getFileName().toString().split("\\."))
+//                .toList()
+//                .getLast();
+//    }
+
+
+
+    private FileTime getFileTime() throws IOException {
+        // comparar la última leida con el actual
+        Path filePath = Paths.get(this.archivoPath.toUri());
+        ultimaModificacion = Files.getLastModifiedTime(filePath);
+        return ultimaModificacion;
+    }
+
+    public boolean fueModificado() throws IOException {
+        return ultimaModificacion != this.getFileTime();
+    }
+
+    public List<Hecho> getHechos() {
+        return this.extractor
+                .extraerHechos()
+                .stream()
+                .peek(hecho -> hecho.setPath(this.archivoPath.toString()))
+                .toList();
+    }
+}

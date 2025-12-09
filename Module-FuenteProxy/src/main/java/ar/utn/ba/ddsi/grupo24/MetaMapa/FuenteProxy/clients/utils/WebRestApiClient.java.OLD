@@ -1,0 +1,84 @@
+package ar.utn.ba.ddsi.grupo24.MetaMapa.FuenteProxy.clients.utils;
+
+import ar.utn.ba.ddsi.grupo24.MetaMapa.FuenteProxy.clients.LoginRequestDTO;
+import ar.utn.ba.ddsi.grupo24.MetaMapa.FuenteProxy.clients.impl.FuenteDDSIClient.dtos.PaginaDeHechosInputDTO;
+import ar.utn.ba.ddsi.grupo24.MetaMapa.FuenteProxy.clients.impl.FuenteDDSIClient.dtos.login.LoginInputDTO;
+import lombok.Builder;
+import org.springframework.http.MediaType;
+import org.springframework.web.reactive.function.client.WebClient;
+import org.springframework.web.util.UriBuilder;
+import org.springframework.web.util.UriComponents;
+import reactor.core.publisher.Flux;
+import reactor.core.publisher.Mono;
+
+import java.net.URI;
+import java.nio.charset.StandardCharsets;
+import java.util.Base64;
+import java.util.function.Function;
+
+public class WebRestApiClient {
+    private final WebClient client;
+    private final LoginRequestDTO credentials;
+    private final AuthorizationType authorizationType;
+
+    @Builder
+    public WebRestApiClient(String baseUrl, LoginRequestDTO credentials, AuthorizationType authorizationType) {
+        this.client = WebClient.builder().baseUrl(baseUrl).build();
+        this.credentials = credentials;
+        this.authorizationType = authorizationType;
+    }
+
+    private String getAccessToken() {
+        LoginInputDTO login = this.client.post()
+                .uri("/login")
+                .contentType(MediaType.APPLICATION_JSON)
+                .bodyValue(credentials)
+                .retrieve()
+                .bodyToMono(LoginInputDTO.class)
+                .block();
+
+        if(login == null || login.error()) {
+            throw new RuntimeException("Error al obtener token: Credenciales inválidas");
+        }
+
+        return login.data().accessToken();
+    }
+
+    public <T> Mono<T> get(URI uri, Class<T> responseType) {
+        var clientBuilder = this.client
+                .get()
+                .uri(uri)
+                .accept(MediaType.APPLICATION_JSON);
+
+        // TODO: CODE SMELL. Capaz podemos mejorar esto con un patrón Factory
+        if (authorizationType == AuthorizationType.BEARER) {
+            clientBuilder.header("Authorization", "Bearer " + this.getAccessToken());
+        }
+        if (authorizationType == AuthorizationType.BASIC) {
+            String creds = credentials.getEmail() + ":" + credentials.getPassword();
+            String encodedCreds = Base64.getEncoder().encodeToString(creds.getBytes(StandardCharsets.US_ASCII));
+            clientBuilder.header("Authorization", "Basic " + encodedCreds);
+        }
+
+        return clientBuilder.retrieve().bodyToMono(responseType);
+    }
+
+    public <T> Flux<T> getMany(URI uri, Class<T> responseType) {
+        var clientBuilder = this.client
+                .get()
+                .uri(uri)
+                .accept(MediaType.APPLICATION_JSON);
+
+        // TODO: CODE SMELL. Capaz podemos mejorar esto con un patrón Factory
+        if (authorizationType == AuthorizationType.BEARER) {
+            clientBuilder.header("Authorization", "Bearer " + this.getAccessToken());
+        }
+        if (authorizationType == AuthorizationType.BASIC) {
+            String creds = credentials.getEmail() + ":" + credentials.getPassword();
+            String encodedCreds = Base64.getEncoder().encodeToString(creds.getBytes(StandardCharsets.US_ASCII));
+            clientBuilder.header("Authorization", "Basic " + encodedCreds);
+        }
+
+        return clientBuilder.retrieve().bodyToFlux(responseType);
+    }
+}

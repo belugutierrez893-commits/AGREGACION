@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org" th:replace="~{Layout/Layout ::html}">
+
+<!--CSS Personalizado-->
+<th:block th:fragment="headExtra">
+    <link rel="stylesheet" th:href="@{/css/Colecciones.css}">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+</th:block>
+
+<th:block th:fragment="contenido">
+    <!-- Cuerpo -->
+    <main class="container" style="min-height: 1000px; margin-top: 60px">
+        <div class="d-flex justify-content-between align-items-center">
+            <h1>Todas las colecciones</h1>
+            <a sec:authorize="hasRole('ADMIN')" th:href="@{/colecciones/nuevo}" class="text-decoration-none btn-crear-coleccion bg-primary text-white p-2 rounded">
+                <i class="fa-solid fa-plus me-1"></i>Crear colección</a>
+        </div>
+
+
+        <div class="row g-4">                                                <!--No estoy mostrando las colecciones vacías Consultar-->
+            <div class="col-4" th:each="coleccion : ${PaginaColeccion.data}" th:if="${coleccion.hechos != null and !coleccion.hechos.isEmpty()}">
+                <div class="Coleccion-Card">
+                    <div sec:authorize="hasRole('ADMIN')" class="d-flex justify-content-end gap-3">
+                        <a th:href="@{/coleccion/{handle}/editar(handle=${coleccion.handle()})}"><i class="fa-solid fa-pencil"></i></a>
+                        <form th:action="@{/coleccion/{handle}/eliminar(handle=${coleccion.handle()})}"
+                              method="post"
+                              onsubmit="return confirm('¿Estás seguro de que deseas eliminar esta colección? Esta acción no se puede deshacer.')">
+
+                            <!-- Botón invisible para que parezca solo un ícono -->
+                            <button type="submit" style="border: none; background: none; padding: 0; color: inherit;">
+                                <i class="bi bi-trash-fill text-danger"></i>
+                            </button>
+                        </form>
+                    </div>
+                    <a th:href="@{/coleccion/{handle}(handle=${coleccion.handle})}" class="d-flex align-items-center gap-2 text-body text-decoration-none">
+                        <h4 class="Titulo-Coleccion" th:text="${coleccion.titulo}"></h4>
+                        <i class="bi bi-chevron-right flecha-icono"></i>
+                    </a>
+
+                    <article class="Hecho-Item" th:each="hecho : ${coleccion.hechos}" >
+                        <a class="me-2 text-body text-decoration-none" th:href="@{/hecho/{id}(id=${hecho.id})}">
+                            <h2 class="Titulo-Hecho" th:text="${hecho.titulo}"></h2>
+                            <p class="Hecho-Time" th:text="${hecho.fecha_acontecimiento}"></p>
+                        </a>
+
+                        <img class="img-card" th:src="${(hecho.paths_multimedia != null && !hecho.paths_multimedia.isEmpty()) ? hecho.paths_multimedia[0] : '/media/no-image.png'}">
+                    </article>
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-12 d-flex justify-content-center">
+                <div th:if="${PaginaColeccion.total_pages > 1}" class="Paginacion">
+                    <a th:if="${PaginaColeccion.hasPrev}"
+                       th:href="@{/colecciones(size=${PaginaColeccion.page_size}, page=${1})}"
+                       class="text-body text-decoration-none"
+                       th:text="'<<'"></a>
+
+                    <a th:if="${PaginaColeccion.hasPrev}"
+                       th:href="@{/colecciones(size=${PaginaColeccion.page_size}, page=${PaginaColeccion.current_page})}"
+                       class="text-body text-decoration-none"
+                       th:text="'<'"></a>
+
+                    <a th:each="numeroDePagina : ${numerosDePagina}"
+                       th:href="@{/colecciones(size=${PaginaColeccion.page_size}, page=${numeroDePagina})}"
+                       th:text="${numeroDePagina}"
+                       class="text-body text-decoration-none"
+                       th:classappend="${numeroDePagina == PaginaColeccion.current_page + 1} ? 'Boton-Activo' : ''"></a>
+
+                    <a th:if="${PaginaColeccion.hasNext}"
+                       th:href="@{/colecciones(size=${PaginaColeccion.page_size}, page=${PaginaColeccion.current_page + 2})}"
+                       class="text-body text-decoration-none"
+                       th:text="'>'"></a>
+
+                    <a th:if="${PaginaColeccion.hasNext}"
+                       th:href="@{/colecciones(size=${PaginaColeccion.page_size}, page=${PaginaColeccion.total_pages})}"
+                       class="text-body text-decoration-none"
+                       th:text="'>>'"></a>
+                </div>
+            </div>
+        </div>
+    </main>
+</th:block>
+
+</html>

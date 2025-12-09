@@ -1,0 +1,108 @@
+body {
+
+    justify-content: center;
+    align-items: center;
+    font-family: 'DM Sans', sans-serif;
+    height: 100%;
+}
+
+.Cuerpo {
+    /* border: 2px solid black; */ /* Sirve para ver hasta donde llega */
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+    width: 100%;
+    height: 1000px;
+    background-color: #FFFFFF;
+}
+
+
+.Container-Colecciones {
+    /* border: 2px solid red; */ /* Sirve para ver hasta donde llega */
+    display: grid;
+    grid-template-columns: repeat(3, 1fr); /* 3 columnas */
+    height: 100%;
+    width: 63%;
+    justify-items: center;
+    padding: 20px;
+}
+
+.Colecciones {
+    border: 2px solid #dee2e6; /* Sirve para ver hasta donde llega */
+    border-radius: 10px;
+    height: 400px;
+    width: 350px;
+    padding: 10px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    background-color: #FFFFFF;
+}
+
+.Coleccion-Card {
+    border-radius: 16px;
+    border: 1px solid var(--bs-border-color);
+    padding: 1rem 1rem 0;
+}
+
+.Titulo-Coleccion {
+    font-size: 24px;
+    text-align: left;
+}
+
+.Hecho-Item {
+    display: flex;
+    border-top: 1px solid var(--bs-border-color);
+    gap: 1em;
+    padding: 1rem 0;
+}
+
+.Hecho-Item img {
+    width: 64px;
+    height: 64px;
+    object-fit: cover;
+    border-radius: 8px;
+    margin-left: auto;
+}
+
+.Hecho {
+    margin: 5px;
+    font-size: 20px;
+    list-style: disc inside; /* Le agrega los puntos, por si despues los quieren sacar */
+}
+
+.Titulo-Hecho {
+    font-size: 16px;
+    min-height: 30px;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    overflow: hidden;
+}
+
+.Hecho-Time {
+    font-size: 14px;
+    color: #6c757d;
+    margin-bottom: 0;
+}
+
+.Paginacion {
+    display: flex;
+    gap: 1ex;
+    margin-top: 50px;
+}
+
+.Paginacion a {
+    background-color: #F2F2F2;
+    border-radius: 8px;
+    padding: 0.5em 0.6em;
+    min-width: 2.6em;
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.Paginacion a.Boton-Activo {
+    background-color: #a3cccf;
+}
+
+.flecha-icono {
+    font-size: 1.5rem;
+}

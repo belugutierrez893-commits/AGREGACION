@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Landing Page - MetaMapa</title>
+
+    <!-- BOOSTRAP  -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet"
+          integrity="sha384-LN+7fdVzj6u52u30Kp6M/trliBMCMKTyK833zpbD+pXdCLuTusPj697FH4R/5mcr" crossorigin="anonymous">
+
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+
+    <!-- GOOGLE FONTS  -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+            href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&display=swap"
+            rel="stylesheet">
+
+    <link rel="stylesheet" th:href="@{/css/variables.css}">
+    <link rel="stylesheet" th:href="@{/css/LandingPage.css}">
+
+    <!-- FONT AWESOME PARA ICONOS  -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css">
+
+    <!-- Icono de pestaña-->
+    <link rel="icon" type="image/png" th:href="@{/media/Favicon.png}">
+
+</head>
+
+<body>
+
+<!-- HEADER  -->
+<header class="container-fluid bg-white d-flex justify-content-center p-5">
+    <!-- ICONO DE METAMAPA  -->
+    <img th:src="@{/media/Logo.png}" alt="Logo" style="height: 50px;">
+</header>
+
+<!-- MAIN  -->
+<main class="container">
+
+    <!-- HERO  -->
+    <section class="d-flex justify-content-between " style="height: 350px;">
+        <div style="width: 40%; margin-top: 40px;">
+            <h1>Conectando conocimiento, Construyendo confianza.</h1>
+            <!--<h1>En MetaMapa, cada contribución cuenta para construir un mundo de datos más transparente.</h1>-->
+            <a class="btn btn-primary my-5" th:href="@{/colecciones}">Explorar Colecciones</a>
+        </div>
+
+        <!-- IFRAME DEL MAPA  -->
+        <div class="iframe w-50">
+            <div id="mapHechos" class="w-100 h-100"></div>
+            <th:block class="h-100 w-100" th:insert="~{Fragments/MapaFragment :: MapaFragmentJS(${hechos}, 'mapHechos', 'CartoDB.Voyager', false)}"></th:block>
+        </div>
+    </section>
+
+    <br><br><br><br><br>
+
+    <!-- SECCION DE COLECCIONES  -->
+    <section class="p-3 m-3 m-auto w-100 seccion-colecciones">
+        <h2 class="p-4">Colecciones destacadas</h2>
+        <div class="carousel-container position-relative m-auto rounded-5 w-75">
+            <div id="carouselExample" class="d-flex overflow-auto py-5 px-5 gap-5">
+
+                <!-- COLECCIONES -->
+                <th:block th:each="coleccion : ${colecciones}">
+                    <div th:if="${coleccion.hechos.size() > 1}" class="carousel-slide d-flex flex-column gap-4 flex-shrink-0" style="width: 350px;"
+                         th:onclick="|window.location.href='@{/coleccion/{handle}(handle=${coleccion.handle})}'|">
+                        <h3 th:text="${coleccion.titulo}">Nombre Colección</h3>
+
+                        <!-- Hechos (máximo 3) -->
+                        <th:block th:each="hecho, iterStat : ${coleccion.hechos}">
+                            <th:block th:if="${iterStat.index} < 3">
+                                <div class="border d-flex p-4 justify-content-between rounded-4 text-decoration-none"
+                                     th:onclick="|event.stopPropagation(); window.location.href='@{/hecho/{id}(id=${hecho.id})}'|">
+                                    <div class="w-50">
+                                        <h3 th:text="${hecho.titulo}">Título del hecho</h3>
+                                        <p th:text="${hecho.descripcion}">Descripción del hecho</p>
+                                        <p>Hace 2 días</p>
+                                    </div>
+                                    <img class="img-card" th:src="${(hecho.paths_multimedia != null && !hecho.paths_multimedia.isEmpty())
+                                    ? hecho.paths_multimedia[0]
+                                    : '/media/no-image.png'}">
+                                </div>
+                            </th:block>
+                        </th:block>
+                    </div>
+                </th:block>
+
+            </div>
+
+            <!-- Botones para interactuar con el carrusel -->
+            <button class="btn btn-perzonalizado-izq h-100 position-absolute top-50 start-0 translate-middle-y"
+                    onclick="scrollCarousel(-1)"><i class="fa-solid fa-arrow-left"></i></button>
+            <button class="btn btn-perzonalizado-der h-100 position-absolute top-50 end-0 translate-middle-y"
+                    onclick="scrollCarousel(1)"><i class="fa-solid fa-arrow-right"></i></button>
+        </div>
+    </section>
+</main>
+
+<!-- FOOTER  -->
+<footer class="p-4 d-flex items-center justify-content-center bg-dark text-white">
+    <p style="font-size: large;">2025 - MetaMapa &copy; Todos los derechos reservados</p>
+</footer>
+
+<!-- SCRIPT PARA QUE SE MUEVA EL CARRUSEL  -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-ndDqU0Gzau9qJ1lfW4pNLlhNTkCfHzAVBReH9diLvGRem5+R9g2FzA8ZGN954O5Q"
+        crossorigin="anonymous"></script>
+
+<!-- SCRIPT PARA MOVER EL CARRUSEL  -->
+<script>
+    function scrollCarousel(direction) {
+        const carousel = document.getElementById('carouselExample');
+        const slideWidth = carousel.querySelector('.carousel-slide').offsetWidth;
+        carousel.scrollBy({ left: direction * slideWidth, behavior: 'smooth' });
+    }
+</script>
+</body>
+
+</html>

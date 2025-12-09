@@ -1,0 +1,7 @@
+package ar.utn.ba.ddsi.grupo24.MetaMapa.Agregacion.services;
+
+import ar.utn.ba.ddsi.grupo24.MetaMapa.Agregacion.dtos.input.FiltroInputDTO;
+
+public interface IFiltroService {
+    CriterioDePertenencia crearFiltro(FiltroInputDTO dto);
+}

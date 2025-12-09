@@ -1,0 +1,31 @@
+.not-found-body{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    height: 1000px;
+    background-color: #FFFFFF;
+    /*border: 2px solid blue;*/   /* Para ver hasta donde llega */
+}
+
+.not-found-logo{
+    display: flex;
+    height: 250px;
+    /*width:10px;*/
+    margin-top:70px;
+    /*border: 2px solid red;*/ /* Para ver hasta donde llega */
+}
+
+.not-found-heading{
+    display: flex;
+    /*height: 100px;*/
+    width:580px;
+    /*border: 2px solid red;*/ /* Para ver hasta donde llega */
+    margin-top:70px;
+}
+
+.not-found-text{
+    font-family: 'DM Sans', sans-serif;
+    font-size: 20px;
+    margin-top:30px;
+}

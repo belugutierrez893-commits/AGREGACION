@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th = "http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="${titulo != null} ? ${titulo} + ' - MetaMapa'"></title>
+    <link rel="stylesheet" th:href ="@{/css/reset.css}">
+
+    <!-- BOOSTRAP  -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet"
+          integrity="sha384-LN+7fdVzj6u52u30Kp6M/trliBMCMKTyK833zpbD+pXdCLuTusPj697FH4R/5mcr" crossorigin="anonymous">
+
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet" />
+
+    <!-- GOOGLE FONTS  -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+            href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&display=swap"
+            rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css">
+    <link rel="stylesheet" th:href="@{/css/variables.css}">
+
+    <!-- Icono de pestaña-->
+    <link rel="icon" type="image/png" th:href="@{/media/Favicon.png}">
+
+    <!-- CSS específico de cada página -->
+    <!-- Fragment headExtra que se puede sobrescribir -->
+    <th:block th:insert="~{::headExtra}"></th:block>
+
+</head>
+
+<body>
+
+<!-- HEADER  -->
+<header id="header" style="min-height: 10vh;">
+    <nav class="navbar navbar-expand-lg navbar-light bg-white fixed-top shadow">
+        <div class="container-lg d-flex align-items-center gap-3">
+            <a th:href="@{/home}" class="navbar-brand d-flex align-items-center gap-2">
+                <img th:src="@{/media/Logo.png}" alt="" style="height: 5vh;">
+            </a>
+            <button class="navbar-toggler justify-content-center" type="button" data-bs-toggle="collapse"
+                    data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false"
+                    aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <a sec:authorize="hasRole('ADMIN')" th:href="@{/administracion}" class="nav-link fs-5">Administración</a>
+
+            <div class="collapse navbar-collapse justify-content-center " id="navbarNav">
+
+                <!-- Barra de búsqueda -->
+                <form class="d-flex" role="search">
+                    <input class="form-control me-2" type="search" placeholder="Buscar" aria-label="Buscar" style="width: 350px;">
+                    <button class="btn btn-outline-info"  type="submit" style="color: #147aef; border: 1px solid #147aef;" th:href="@{/colecciones}">Buscar</button>
+                </form>
+            </div>
+
+
+            <!--Perfil-->
+            <div sec:authorize="isAuthenticated()" th:if="${profile != null}" class="dropdown">
+
+                <!-- Trigger -->
+                <div class="d-flex align-items-center gap-3"
+                     style="cursor: pointer;"
+                     data-bs-toggle="dropdown"
+                     aria-expanded="false">
+
+                    <!-- Nombre -->
+                    <span th:text="${profile.get('name')}"
+                          class="fw-semibold"
+                          style="font-size: 16px; font-family: 'DM Sans', sans-serif;"></span>
+
+                    <!-- Imagen -->
+                    <img th:src="${profile.get('picture')}"
+                         th:attr="alt=${profile.get('name')}"
+                         class="rounded-circle"
+                         style="width: 45px; height: 45px; object-fit: cover;"
+                         onerror="this.src='/media/Perfil.png'"/>
+                </div>
+
+                <!-- Dropdown -->
+                <ul class="dropdown-menu dropdown-menu-end shadow" style="min-width: 180px;">
+
+                    <li>
+                        <a class="dropdown-item d-flex align-items-center gap-2" th:href="@{/perfil}">
+                            <i class="fa-solid fa-user"></i> Perfil
+                        </a>
+                    </li>
+
+                    <li>
+                        <a class="dropdown-item d-flex align-items-center gap-2" th:href="@{/agregar-hecho}">
+                            <i class="fa-solid fa-upload"></i> Subir Hecho
+                        </a>
+                    </li>
+
+                    <li><hr class="dropdown-divider"></li>
+
+                    <li>
+                        <form th:action="@{/logout}" method="post" class="dropdown-item p-0">
+                            <button type="submit" class="btn w-100 text-start d-flex align-items-center gap-2">
+                                <i class="fa-solid fa-right-from-bracket"></i> Cerrar Sesión
+                            </button>
+                        </form>
+                    </li>
+
+                </ul>
+            </div>
+
+
+            <!--Boton para subir Hecho cuando no esté registrado-->
+            <a sec:authorize="isAnonymous()" th:href="@{/agregar-hecho}" id="uploadButton" class="d-flex gap-5 justify-content-end" style="cursor: pointer; heigth: 100%; font-size:40px; color: #d4d4d4; justify-content: center; margin-right:20px; display:flex; aling-items: center; height:100%; width: auto; text-decoration: none;">
+                +
+            </a>
+
+            <!--Botón si no está registrado-->
+            <div sec:authorize="isAnonymous()" class="d-flex gap-3 justify-content-end">
+                <a class="btn btn-primary" style="background-color: #147aef;" th:href="@{/oauth2/authorization/auth0}">Iniciar sesion</a>
+            </div>
+
+            <!-- Modal de Subir Hecho-->
+            <div id="modalMessage" class="modal" style="position: absolute;font-weight: bold; width: auto; max-width: 150px; display: none; background-color: white; color: black; border-radius: 5px; padding: 5px 10px; font-size: 17px; box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2); height:40px;">
+                ¡Subir Hecho!
+            </div>
+
+
+
+
+        </div>
+    </nav>
+</header>
+
+
+<!-- Cuerpo -->
+<main>
+    <div th:insert="~{::contenido}"></div>
+
+</main>
+
+
+<!-- FOOTER  -->
+<footer class="p-4 d-flex items-center justify-content-center bg-dark text-white">
+    <p style="font-size: large;">2025 - MetaMapa &copy; Todos los derechos reservados</p>
+</footer>
+
+<!-- Bootstrap JS necesario para dropdowns -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
+
+<!--Script para mini modal de subir hecho-->
+<script>
+    const uploadButton = document.getElementById('uploadButton');
+    const modalMessage = document.getElementById('modalMessage');
+
+    // Función para mostrar el modal
+    uploadButton.addEventListener('mouseenter', function() {
+        // Posicionar el modal justo debajo del botón
+        const buttonRect = uploadButton.getBoundingClientRect();
+        modalMessage.style.top = `${buttonRect.bottom + window.scrollY + 5}px`; //esto es para ponerlo un poquito por debajo del botón.
+        modalMessage.style.left = `${buttonRect.left + window.scrollX - 45}px`; // lo acomodo porque queda medio chueco.
+        modalMessage.style.display = 'block';
+    });
+
+    // Función para ocultar el modal cuando el mouse sale del botón
+    uploadButton.addEventListener('mouseleave', function() {
+        modalMessage.style.display = 'none';
+    });
+
+    // Hacer que el cursor sea tipo pointer
+    uploadButton.style.cursor = 'pointer';
+</script>
+
+</body>

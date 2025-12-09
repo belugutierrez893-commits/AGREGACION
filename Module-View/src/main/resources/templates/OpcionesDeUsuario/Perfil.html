@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html  lang="es" xmlns:th="http://www.thymeleaf.org" th:replace="~{Layout/Layout ::html}" >
+
+    <!-- Fragment CSS específico -->
+    <th:block th:fragment="headExtra">
+        <link rel="stylesheet" th:href="@{/css/Perfil.css}">
+    </th:block>
+
+    <!-- Cuerpo -->
+    <th:block th:fragment="contenido">
+        <main class="Cuerpo">
+            <div class="contenedor-principal">
+                <div class="Informacion-Perfil">
+                    <img th:src="${profile.get('picture')}" onerror="this.src='/media/Perfil.png'" class="Imagen-Perfil" alt="imagen de Perfil">
+
+                    <h2 id="nombre" th:text="${profile.get('name')}">Nombre Usuario</h2>
+                    <ul id="info-container">
+                        <li class="informacion">
+                            <p class="Etiqueta">Cuenta creada desde:</p>
+                            <p class="Valor" th:text="${created_at ?: '9/10/2025'}"></p>
+                        </li>
+                        <li class="informacion">
+                            <p class="Etiqueta"> Hechos en los que has contribuido: </p>
+                            <p class="Valor" th:text="${hechos == null or hechos.isEmpty()} ? 0 : ${hechos.size()}">100</p>
+                        </li>
+                        <li class="informacion">
+                            <p class="Etiqueta"> Solicitudes de Eliminación creadas:  </p>
+                            <p class="Valor" th:text="${solicitudes == null or solicitudes.isEmpty()} ? 0 : ${solicitudes.size()}"> 25</p> </li>
+                    </ul>
+
+                    <button id="Opciones">Opciones</button>
+                </div>
+
+
+                <!--Lado Derecho-->
+                <div class="Hechos-Contribuidos">
+                <h2 id="hechos-contribuidos">Hechos Contribuidos</h2>
+
+                <p class="mensaje-vacio" th:if="${hechos == null or hechos.isEmpty()}">
+                        ¡Aún no has aportado ningún Hecho.!
+                </p>
+
+                    <ul id="hechos" th:if="${hechos != null and !hechos.isEmpty()}">
+                        <li class="Hecho" th:each="hecho : ${hechos}">
+                            <h4 class="titulo-hecho" th:text="${hecho.titulo}">Titulo del Hecho</h4>
+                            <p class="descripcion" th:text="${hecho.descripcion}">Descripcion: llamarte Nicki Nicol es como llamarte Tralalero Tralala</p>
+                            <a class="ver-hecho" th:href="@{/hecho/{id}(id=${hecho.id})}"> Ver </a>
+
+                            <div class="d-flex justify-content-end gap-3">
+                                <a th:href="@{/hecho/{handle}/editar(handle=${hecho.id})}"><i class="fa-solid fa-pencil"></i></a>
+                                <a><i class="bi bi-trash-fill"></i></a>
+                            </div>
+
+                        </li>
+                    </ul>
+
+                    <button class="Ver-mas" id="btnMasHechos" th:if="${hechos != null and hechos.size() >= 3}"> Ver Más </button>
+
+
+                    <h2 id="solicitudes-generadas">Solicitudes Generadas</h2>
+
+
+                    <p class="mensaje-vacio" th:if="${solicitudes == null or solicitudes.isEmpty()}">
+                        ¡Aún no has hecho ninguna Solicitud de Eliminación.!
+                    </p>
+
+                    <ul id="solicitudes" th:if="${solicitudes != null and !solicitudes.isEmpty()}">
+                        <li class="solicitud" th:each="solicitud : ${solicitudes}">
+                            <p class="descripcion" th:text="${solicitud.descripcion}">Descripcion: buen dia benito o o o  te vine a visitar, buen dia benito te acordas de mi soy aquel que jugaba contigo en el jardin</p>
+                            <a class="ver-hecho" th:href="@{/hecho/{id}(id=${solicitud.idHechoReportado})}"> Ver </a>
+                        </li>
+                    </ul>
+
+                    <button class="Ver-mas" id="btnMasSolicitudes" th:if="${solicitudes != null and solicitudes.size() >= 3}"> Ver Más </button>
+
+                </div>
+            </div>
+
+        </main>
+
+
+
+        <!-- Fondo oscuro -->
+        <div id="overlay" class="overlay hidden"></div>
+
+        <!-- Modal Opciónes -->
+        <div id="modal-opciones" class="modal hidden">
+
+            <button id="cerrar-modal" class="btn-cerrar">×</button>
+            <ul class="menu-opciones">
+                <li class="opcion gris">
+                    <span class="label">Email Asociado</span>
+                    <span class="value" th:text="${profile.get('email') ?: 'correo@example.com'}"></span>
+                </li>
+
+                <li class="opcion">
+                    <span class="label gris">Último Inicio de Sesión</span>
+                    <span class="value" th:text="${profile.get('last_login') ?: '0/00/0000'}"></span>
+                </li>
+
+                <li class="opcion">
+                    <span class="label gris">Te uniste el: </span>
+                    <span class="value" th:text="${profile.get('created_at') ?: '0/00/0000'}"></span>
+                </li>
+
+                <li class="opcion2 clickable" onclick="document.getElementById('logout-form').submit()">
+                    <i class="fa-solid fa-right-from-bracket"></i>
+                    <span class="label">Cerrar Sesión</span>
+
+                    <form id="logout-form" th:action="@{/logout}" method="post" style="display:none;"></form>
+                </li>
+
+                <li class="opcion2 clickable rojo">
+                    <i class="fa-solid fa-triangle-exclamation"></i>
+                    <span class="label">Eliminar Cuenta</span> <!--TODO-->
+                </li>
+            </ul>
+
+        </div>
+
+        <script th:src="@{/js/Perfil.js}"></script>
+    </th:block>
+
+</html>

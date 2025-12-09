@@ -1,0 +1,324 @@
+.Cuerpo {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    min-height: 100vh;
+    background-color: #FFFFFF;
+}
+
+.Titulo {
+    width: 60%;
+    padding-top: 70px;
+    border-bottom: 1px solid gray;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 30px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+}
+
+.Container-Cuerpo {
+    width: 60%;
+    margin-top: 30px;
+    display: flex;
+    justify-content: space-between;
+    gap: 30px;
+    flex-wrap: wrap;
+}
+
+.Texto {
+    flex: 1;
+    min-width: 300px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 17px;
+    line-height: 1.6;
+    text-align: justify;
+}
+
+.Informacion {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    border: 2px solid #a3cccf;
+    border-radius: 10px;
+    padding: 10px;
+    max-width: 270px;
+    min-width: 250px;
+    flex-shrink: 0;
+}
+
+.Imagen {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 20px;
+    margin-bottom: 10px;
+    object-fit: cover;
+}
+
+.Datos {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    border-top: 1px solid gray;
+    width: 90%;
+    margin-top: 10px;
+    padding-top: 10px;
+}
+
+.label {
+    font-weight: bold;
+    text-transform: lowercase;
+}
+
+.item {
+    display: flex;
+    justify-content: space-between;
+    margin: 8px 0;
+    gap: 10px;
+}
+
+
+.value {
+    text-align: right;
+}
+
+.Menu-Options {
+    font-size: medium;
+    background-color: white;
+    display: none;
+    position: absolute;
+    right: 0;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+    padding: 1rex;
+    z-index: 10;
+    width: max-content;
+}
+
+.Menu-Options a {
+    padding: 1rex;
+    border-radius: 8px;
+}
+
+.Menu-Options a:hover {
+    background-color: #7777;
+}
+
+.Menu-Container {
+    position: relative;
+    display: inline-block;
+}
+
+.Menu-Button {
+    background: none;
+    border: none;
+    outline: none;
+    cursor: pointer;
+    padding: 0.3rem 0.6rem;
+    min-width: 2.6rem;
+    border-radius: 8px;
+}
+
+.Menu-Button:hover {
+    background-color: #7777;
+}
+
+.Menu-Container.Activado .Menu-Options {
+    display: block;
+}
+
+@media (max-width: 900px) {
+    .Container-Cuerpo {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .Titulo, .Container-Cuerpo {
+        width: 90%;
+    }
+
+    .Texto {
+        text-align: left;
+    }
+}
+
+.Multimedia {
+    position: relative;
+    width: 55%;
+    overflow: hidden;
+    padding: 20px 0;
+}
+
+.Multimedia-Galeria {
+    display: flex;
+    gap: 15px;
+    transition: transform 0.4s ease-in-out;
+}
+
+
+.Multimedia-Item {
+    width: 250px;
+    height: 250px;
+    flex-shrink: 0;        /* MUY IMPORTANTE: evita deformación */
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.Multimedia-Item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/*Botones del Carrusel*/
+.Carrusel-Btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(255,255,255,0.7);
+    border: none;
+    padding: 10px;
+    cursor: pointer;
+    border-radius: 50%;
+    font-size: 20px;
+    z-index: 10;
+}
+
+.Carrusel-Prev {
+    left: 5px;
+}
+
+.Carrusel-Next {
+    right: 5px;
+}
+
+.Carrusel-Btn:hover {
+    background: rgba(255,255,255,1);
+}
+
+/*Modal para ver Imagen en Grande*/
+/* Fondo del modal */
+.Imagen-Modal {
+    display: none;
+    position: fixed;
+    z-index: 9999;
+    padding-top: 60px;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0,0,0,0.75);
+}
+
+/* Imagen grande */
+.Imagen-Modal-Contenido {
+    margin: auto;
+    display: block;
+    max-width: 80%;
+    max-height: 80%;
+    border-radius: 10px;
+    box-shadow: 0 0 15px rgba(255,255,255,0.3);
+}
+
+/* Botón cerrar */
+.Cerrar-Modal {
+    position: absolute;
+    top: 15px;
+    right: 35px;
+    color: white;
+    font-size: 40px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.Cerrar-Modal:hover {
+    transform: scale(1.2);
+}
+
+/*Modal para solicitud de Eliminación*/
+
+.Menu-Option-Btn {
+    background: none;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    width: 100%;
+    text-align: left;
+    font-size: 1rem;
+}
+
+/* Fondo oscuro */
+.Modal-Solicitud {
+    display: none;
+    position: fixed;
+    z-index: 2000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.4);
+    backdrop-filter: blur(3px);
+    justify-content: center;
+    align-items: center;
+}
+
+/* Caja blanca */
+.Modal-Solicitud-Contenido {
+    background: #fff;
+    padding: 2rem;
+    border-radius: 10px;
+    width: 400px;
+    max-width: 90%;
+    position: relative;
+    animation: aparecer 0.2s ease-out;
+}
+
+@keyframes aparecer {
+    from { transform: scale(0.9); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+
+.Cerrar-Solicitud {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    font-size: 1.6rem;
+    cursor: pointer;
+}
+
+.form-group {
+    margin-bottom: 1rem;
+    margin-top: 20px;
+}
+
+.form-control {
+    width: 100%;
+    padding: 8px;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+}
+
+.btn-enviar {
+    width: 100%;
+    padding: 10px;
+    background-color: #147aef;
+    border: none;
+    color: white;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.btn-enviar:hover {
+    background-color: #0e63c2;
+}
+
+/*Mapa*/
+.Mapa{
+width: 40%;
+height: 400px;
+margin-top: 20px;
+margin-bottom: 40px;
+border-radius: 10px;
+}

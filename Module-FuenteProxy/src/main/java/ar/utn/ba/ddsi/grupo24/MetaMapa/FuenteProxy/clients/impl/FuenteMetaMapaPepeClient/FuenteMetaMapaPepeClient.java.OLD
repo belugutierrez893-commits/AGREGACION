@@ -1,0 +1,89 @@
+package ar.utn.ba.ddsi.grupo24.MetaMapa.FuenteProxy.clients.impl.FuenteMetaMapaPepeClient;
+
+import ar.utn.ba.ddsi.grupo24.MetaMapa.FuenteProxy.clients.FuenteMetaMapaClient;
+import ar.utn.ba.ddsi.grupo24.MetaMapa.FuenteProxy.dtos.FiltroHechosDTO;
+import ar.utn.ba.ddsi.grupo24.MetaMapa.FuenteProxy.dtos.HechoMapper;
+import ar.utn.ba.ddsi.grupo24.MetaMapa.FuenteProxy.dtos.input.ColeccionInputDTO;
+import ar.utn.ba.ddsi.grupo24.MetaMapa.FuenteProxy.dtos.input.HechoMetaMapaInputDTO;
+import ar.utn.ba.ddsi.grupo24.MetaMapa.FuenteProxy.dtos.output.HechoProxyDTO;
+import ar.utn.ba.ddsi.grupo24.MetaMapa.FuenteProxy.dtos.output.SolicitudEliminacionOutputDTO;
+import ar.utn.ba.ddsi.grupo24.MetaMapa.FuenteProxy.models.entities.OrigenAPI;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.http.MediaType;
+import org.springframework.stereotype.Component;
+import org.springframework.web.reactive.function.client.WebClient;
+import reactor.core.publisher.Flux;
+import reactor.core.publisher.Mono;
+
+@Component
+/*
+*
+* */
+public class FuenteMetaMapaPepeClient implements FuenteMetaMapaClient {
+
+    @Value("${url-api-metamapa}")
+    private String url;
+
+    private final WebClient client;
+
+    public FuenteMetaMapaPepeClient()
+    {
+        this.client=WebClient.builder().baseUrl(this.url).build();
+    }
+
+    @Override
+    public OrigenAPI getEnum() {
+        return OrigenAPI.MetaMapa;
+    }
+
+    @Override
+    public Flux<HechoProxyDTO> getHechos(FiltroHechosDTO filtro) {
+
+        // TODO: Ver cómo usamos el FiltroHechosDTO filtro
+
+        return this.client
+                .get()
+                .uri("/hechos")
+//                .uri("/api/fuentes/estaticas/hechos")
+                .retrieve()
+                // Nuestro HechoMetaMapaInputDTO debe representar la estructura del JSON que nos envía la API
+                // Flux porque recibimos una lista
+                .bodyToFlux(HechoMetaMapaInputDTO.class)
+                .map(HechoMapper::toHechoProxyDTO); // mapeo cada DTO de entrada al DTO de salida
+    }
+
+    @Override
+    public Mono<HechoProxyDTO> getHechoById(Integer id_api) {
+        return null; // TODO: hacer la request a la API
+    }
+
+    @Override
+    public Flux<ColeccionInputDTO> getColecciones() {
+        return this.client
+                .get()
+                .uri("/colecciones")
+                .retrieve()
+                .bodyToFlux(ColeccionInputDTO.class);
+    }
+
+    @Override
+    public Flux<HechoProxyDTO> getHechosByColeccion(Integer id)
+    {
+        return this.client
+                .get()
+                .uri("/colecciones/"+id.toString()+"/hechos")
+                .retrieve()
+                .bodyToFlux(HechoProxyDTO.class);
+    }
+
+    @Override
+    public void solicitarEliminacion(SolicitudEliminacionOutputDTO solicitud)
+    {
+        this.client
+                .post()
+                .uri("/solicitudes")
+                .contentType(MediaType.APPLICATION_JSON)
+                .bodyValue(solicitud)
+                .retrieve();
+    }
+}

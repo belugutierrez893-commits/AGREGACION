@@ -1,0 +1,31 @@
+package ar.utn.ba.ddsi.grupo24.repositories;
+
+import entities.models.ar.utn.ba.ddsi.grupo24.MetaMapa.FuenteProxy.HechoEliminado;
+import org.springframework.stereotype.Repository;
+
+import java.util.ArrayList;
+import java.util.List;
+
+
+@Repository
+public class HechosEliminadosRepository implements IHechosEliminadosRepository
+{
+    private List<Hecho> hechosEliminados = new ArrayList<Hecho>();
+
+    @Override
+    public boolean estaEliminado(String titulo, String descripcion)
+    {
+        //por defecto, no esta eliminado
+        boolean ret = false;
+
+        //si lo encuentro en la base de datos, entonces SI y cambio el tipo de retorno
+        for (Hecho eliminado : hechosEliminados) {
+            if (eliminado.getDescripcion().equals(descripcion) && eliminado.getTitulo().equals(titulo)) {
+                ret = true;
+                break;
+            }
+        }
+        return ret;
+    }
+
+}

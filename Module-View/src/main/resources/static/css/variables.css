@@ -1,0 +1,24 @@
+:root {
+    --bs-primary: #006fe6;
+    --bs-secondary: #a3cccf;
+/*  Lo comento porque por ahora usamos el por defecto de bootstrap
+    --bs-success: ;
+    --bs-danger: ;
+    --bs-warning: ;
+    --bs-info: ;
+    --bs-light: ;
+    --bs-dark: ;
+    --bs-body-color:  ;
+    --bs-body-bg:     ;
+*/
+}
+
+.btn-primary {
+    --bs-btn-bg: var(--bs-primary);
+    --bs-btn-border-color: var(--bs-primary);
+    --bs-btn-hover-bg: color-mix(in srgb, var(--bs-primary) 80%, black 20%); /* forma moderna de oscurecer */
+    --bs-btn-hover-border-color: color-mix(in srgb, var(--bs-primary) 75%, black 25%);
+
+    /* --bs-btn-hover-bg: #0059bf; */
+    /* --bs-btn-hover-border-color: #0051a8; */
+}

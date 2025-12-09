@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org" th:replace="~{Layout/Layout ::html}">
+
+<!--CSS Personalizado-->
+<th:block th:fragment="headExtra">
+    <link rel="stylesheet" th:href="@{/css/Colecciones.css}">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+
+    <style>
+        .settings-label {
+            font-weight: 500;
+            color: #212529;
+        }
+
+        .help-text {
+            font-size: 0.875rem;
+            color: #6c757d;
+            margin-top: 0.25rem;
+        }
+
+        .section-divider {
+            border-top: 1px solid #dee2e6;
+            margin: 2rem 0;
+        }
+    </style>
+</th:block>
+
+<th:block th:fragment="contenido" class="bg-light p-5">
+
+    <main class="container bg-white p-5 rounded shadow-sm mt-4" style="max-width: 900px;">
+
+        <h1 class="mb-4">Crear colección</h1>
+
+        <form id="idFormColeccion" th:action="@{/coleccion/{handle}/actualizar(handle=${handle})}" th:object="${coleccionDto}" method="post">
+
+            <div class="row mb-4">
+                <div class="col-md-4">
+                    <h5 class="settings-label">Información básica</h5>
+                </div>
+
+                <div class="col-md-8">
+                    <div class="mb-4">
+                        <label for="titulo" class="form-label fw-bold">Título <span class="text-danger">*</span></label>
+                        <input id="titulo" type="text" class="form-control" th:field="*{titulo}"
+                               placeholder="Ingrese un título" required>
+                    </div>
+
+                    <div class="mb-4">
+                        <label for="descripcion" class="form-label fw-bold">Descripción</label>
+                        <textarea class="form-control"
+                                  id="descripcion"
+                                  rows="4"
+                                  placeholder="Agrega una descripción de la colección"
+                                  th:field="*{descripcion}"></textarea>
+                        <!-- Texto de ayuda inferior -->
+                    </div>
+                </div>
+            </div>
+
+            <div class="section-divider"></div>
+
+            <!-- SECCIÓN 2: Fuentes -->
+            <div class="row mb-4">
+                <!-- Columna Izquierda: Título de Sección -->
+                <div class="col-md-4">
+                    <h5 class="settings-label">Fuentes</h5>
+                </div>
+
+                <!-- Columna Derecha  -->
+                <div class="col-md-8">
+
+                    <!-- 1. CHECKBOXES -->
+                    <div class="mb-4">
+                        <label class="form-label fw-bold mb-2">Fuentes de la colección <span class="text-danger">*</span></label>
+                        <!-- Bucle: Genera un div por cada Enum posible -->
+                        <div th:each="fuente : ${todasLasFuentes}">
+                            <div class="form-check mb-2">
+                                <input class="form-check-input check-fuente"
+                                       type="checkbox"
+                                       th:field="*{fuentesAsociadas}"
+                                       th:value="${fuente}">
+
+                                <label class="form-check-label"
+                                       th:for="${#ids.prev('fuentesAsociadas')}">
+
+                                    <span th:text="${fuente.label}">Nombre Fuente</span>
+                                </label>
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <!-- 2. DROPDOWN  -->
+                    <div class="mb-4">
+                        <div class="d-flex align-items-center mb-2">
+                            <label th:for="algoritmoDeConsenso" class="form-label fw-bold mb-0 me-2">Algoritmo de
+                                consenso</label>
+                        </div>
+
+                        <select class="form-select" th:field="*{algoritmoDeConsenso}">
+                            <option value="">Ninguno</option>
+                            <option th:each="algoritmo: ${todosLosAlgoritmosDeConsenso}"
+                                    th:value="${algoritmo}"
+                                    th:text="${algoritmo.label}">
+                                Opción genérica
+                            </option>
+                        </select>
+
+                        <div class="help-text">
+                            Los algoritmos de consenso permiten reducir la desconfianza que podría darse por presentar
+                            hechos dudosos o falsos.
+                            <a href="#" class="text-decoration-none">Aprende más sobre los algoritmos de consenso.</a>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="section-divider"></div>
+
+            <!-- SECCIÓN 3: Criterios de pertenencia -->
+            <div class="row mb-4">
+                <!-- Columna Izquierda: Título de Sección -->
+                <div class="col-md-4">
+                    <h5 class="settings-label">Criterios de pertenencia</h5>
+                </div>
+
+                <!-- Columna Derecha  -->
+                <div class="col-md-8">
+
+                    <!-- 2. Criterios  -->
+                    <div class="mb-4">
+                        <div class="d-flex align-items-center mb-2">
+                            <label class="form-label fw-bold mb-0 me-2">Hechos de ubicación</label>
+                        </div>
+
+                        <div class="row g-2">
+
+                            <!-- Columna 1: País -->
+                            <div class="col-md-4">
+                                <label th:for="idUbicacionPais">País</label>
+                                <select class="form-select" th:field="*{criteriosPertenencia.idUbicacionPais}">
+                                    <option value="">Cualquiera</option>
+                                    <option th:each="pais: ${paises}"
+                                            th:value="${pais.id}"
+                                            th:text="${pais.nombre}">
+                                        Opción genérica
+                                    </option>
+                                </select>
+                            </div>
+
+                            <!-- Columna 2: Provincia -->
+                            <div class="col-md-4">
+                                <label th:for="idUbicacionProvincia">Provincia</label>
+                                <select class="form-select" th:field="*{criteriosPertenencia.idUbicacionProvincia}">
+                                    <option value="">Cualquiera</option>
+                                    <option th:each="provincia: ${provincias}"
+                                            th:value="${provincia.id}"
+                                            th:text="${provincia.nombre}">
+                                        Opción genérica
+                                    </option>
+                                </select>
+                            </div>
+
+                            <!-- Columna 3: Localidad -->
+                            <div class="col-md-4">
+                                <label th:for="idUbicacionLocalidad">Localidad</label>
+                                <select class="form-select" th:field="*{criteriosPertenencia.idUbicacionLocalidad}">
+                                    <option value="">Cualquiera</option>
+                                    <option th:each="localidad: ${localidades}"
+                                            th:value="${localidad.id}"
+                                            th:text="${localidad.nombre}">
+                                        Opción genérica
+                                    </option>
+                                </select>
+                            </div>
+
+                            <div class="help-text mt-2">
+                                Un texto de consejo.
+                                <a href="#" class="text-decoration-none">Aprender más.</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mb-4">
+                        <label for="criterioTitulo" class="form-label fw-bold">Hechos de título</label>
+                        <input id="criterioTitulo" type="text" class="form-control"
+                               th:field="*{criteriosPertenencia.titulo}"
+                               placeholder="Ingrese un título">
+                    </div>
+
+                    <div class="mb-4">
+                        <label th:for="criterioCategoria" class="form-label fw-bold">Hechos de categoría</label>
+                        <select id="criterioCategoria" class="form-select" th:field="*{criteriosPertenencia.categoria}">
+                            <option value="">Cualquiera</option>
+                            <option th:each="categoria: ${categorias}"
+                                    th:value="${categoria}"
+                                    th:text="${categoria}">
+                                Opción genérica
+                            </option>
+                        </select>
+                    </div>
+
+                    <div class="mb-4">
+                        <div class="d-flex align-items-center mb-2">
+                            <label class="form-label fw-bold mb-0 me-2">Hechos Sucedidos</label>
+                        </div>
+                        <div class="row g-2">
+                            <div class="col-md-6">
+                                <label for="fechaSucesoDesde">Desde</label>
+                                <input id="fechaSucesoDesde" type="datetime-local" class="form-control"
+                                       th:field="*{criteriosPertenencia.fechaSucesoDesde}">
+                            </div>
+                            <div class="col-md-6">
+                                <label for="fechaSucesoHasta">Hasta</label>
+                                <input id="fechaSucesoHasta" type="datetime-local" class="form-control"
+                                       th:field="*{criteriosPertenencia.fechaSucesoHasta}">
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <div class="mb-4">
+                        <div class="d-flex align-items-center mb-2">
+                            <label class="form-label fw-bold mb-0 me-2">Hechos Cargados</label>
+                        </div>
+                        <div class="row g-2">
+                            <div class="col-md-6">
+                                <label for="fechaCargaDesde">Desde</label>
+                                <input id="fechaCargaDesde" type="datetime-local" class="form-control"
+                                       th:field="*{criteriosPertenencia.fechaCargaDesde}">
+                            </div>
+                            <div class="col-md-6">
+                                <label for="fechaCargaHasta">Hasta</label>
+                                <input id="fechaCargaHasta" type="datetime-local" class="form-control"
+                                       th:field="*{criteriosPertenencia.fechaCargaHasta}">
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+            </div>
+            <div class="section-divider"></div>
+
+            <div class="row">
+                <div class="col-md-8 offset-md-4">
+                    <button type="submit" class="btn btn-primary">Guardar cambios</button>
+                    <a th:href="@{/colecciones}" class="btn btn-outline-secondary ms-2">Cancelar</a>
+                </div>
+            </div>
+        </form>
+    </main>
+    <!-- Bootstrap JS (Opcional, para interactividad) -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="/js/CrearColeccion.js"></script>
+    <script>
+        iniciarValidacionConId("idFormColeccion")
+    </script>
+</th:block>
+
+</html>

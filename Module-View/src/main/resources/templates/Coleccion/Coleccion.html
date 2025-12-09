@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org" th:replace="~{Layout/Layout ::html}">
+
+<!--CSS Personalizado-->
+<th:block th:fragment="headExtra">
+    <link rel="stylesheet" th:href="@{/css/Coleccion.css}">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+</th:block>
+
+
+<!-- Cuerpo -->
+<th:block th:fragment="contenido">
+    <main class="Cuerpo">
+
+        <!-- Información de la colección -->
+        <div class="Coleccion">
+            <div class="d-flex justify-content-end" sec:authorize="hasRole('ADMIN')">
+                <a th:href="@{/coleccion/{handle}/editar(handle=${handle})}"><i class="fa-solid fa-pencil"></i></a>
+            </div>
+            <h1 class="Titulo" th:text="${coleccion.titulo}"> Título de Colección</h1>
+            <button class="Boton" id="boton-descripcion">Descripción</button>
+            <button class="Boton-inactivo" id="boton-lista">Lista de Hechos</button>
+            <!-- Descripción -->
+
+            <div id="descripcion">
+                <p class="pt-2" style="font-size: 17px;" th:text="${coleccion.descripcion}" >
+                </p>
+            </div>
+
+            <!-- Lista Hechos -->
+
+            <div id="Lista-Hechos" style="display: none;">
+                <div class="scroll-hechos">
+                    <ul class="pt-2" style="font-size: 17px;">
+
+                        <!--Hechos-->
+                        <li class="Hecho" th:each="hecho : ${hechos}" th:attr="data-categoria=${hecho.categoria},  data-fechaAcontecimiento=${#temporals.format(hecho.fecha_acontecimiento, 'yyyy-MM-dd')}, data-fechaReporte=${#temporals.format(hecho.fecha_carga, 'yyyy-MM-dd')}, data-latitud=${hecho.ubicacion != null ? hecho.ubicacion.latitud : ''},data-longitud=${hecho.ubicacion != null ? hecho.ubicacion.longitud : ''}, data-descripcion=${hecho.descripcion},  data-estaConsensuado=${hecho.estaConsensuado}">
+                            <span class="descripcion-hecho-texto" style="display: none;" th:text="${hecho.descripcion}"></span> <!--Para popup-->
+                            <img class="Imagen-Hecho" alt="Imagen del Hecho" th:src="${(hecho.paths_multimedia != null && !hecho.paths_multimedia.isEmpty()) ? hecho.paths_multimedia[0] : '/media/no-image.png'}">
+                            <div class="Texto-Hecho">
+                                <a th:href="@{/hecho/{id}(id=${hecho.id})}">
+                                    <h3 class="titulo-hecho" th:text="${hecho.titulo}">Título Hecho</h3>
+                                </a>
+                                <p class="info" th:text="${#temporals.format(hecho.fecha_acontecimiento, 'dd ''de'' MMMM ''de'' yyyy')}">Hace cuanto</p>
+                                <p class="info" th:text="${hecho.ubicacion != null ? hecho.ubicacion.latitud + ', ' + hecho.ubicacion.longitud : 'Ubicación no disponible'}">Dónde ocurrió</p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="Origenes" id="origenes">
+                <h2 id="titulo-origenes">Origenes</h2>
+                <ul class="inline-list">
+                    <li th:each="fuente : ${coleccion.fuentesAsociadas}">
+                        <p th:text="${fuente.label}">Fuente estática</p>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+
+        <!-- Mapa -->
+        <div class="Mapa">
+
+            <!--Boton de Filtros-->
+            <button id="Boton-Filtros">
+                Filtros
+            </button>
+
+            <!-- Modal de Filtros -->
+            <div id="overlay-filtros" class="overlay">
+                <div class="ventana-filtros">
+                    <h2 id="titulo-filtros">Filtros</h2>
+
+                    <!--Opciones de Filtrado-->
+                    <div class="grilla-filtros">
+                        <label for="curada" class="texto-filtro"> Navegación Curada </label>
+                        <label class="switch">
+                            <input type="checkbox" id="curada">
+                            <span class="slider"></span>
+                        </label>
+
+                        <label class="texto-filtro" for="ubicacion">Ubicación</label>
+                        <input type="text" id="ubicacion" placeholder="lugar...">
+
+                        <label class="texto-filtro" for="categoria">Categoría</label>
+                        <select id="categoria">
+                            <option>categoría</option>
+                        </select>
+
+                        <label class="texto-filtro">Fecha acontecimiento</label>
+                        <div class="rango-fechas">
+                            <input type="date" id="fechaAcontecimientoDesde" placeholder="desde">
+                            <input type="date" id="fechaAcontecimientoHasta" placeholder="hasta">
+                        </div>
+
+                        <label class="texto-filtro">Fecha reporte</label>
+                        <div class="rango-fechas">
+                            <input type="date" id="fechaReporteDesde" placeholder="desde">
+                            <input type="date" id="fechaReporteHasta" placeholder="hasta">
+                        </div>
+
+                    </div>
+
+                    <button id="filtrar">Filtrar</button>
+
+                </div>
+            </div>
+
+            <!-- MAPA  -->
+
+            <div id="mapHechos" style="border-radius: 10px;" class="w-100 h-100"></div>
+
+            <th:block class="h-100 w-100" id="google-maps" th:insert="~{Fragments/MapaFragment :: MapaFragmentJS(${hechosVacios}, 'mapHechos', 'CartoDB.Voyager', true)}"></th:block>
+
+        </div>
+
+    </main>
+
+    <script th:src="@{/js/Coleccion.js}"></script>
+</th:block>

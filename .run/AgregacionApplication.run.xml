@@ -1,0 +1,15 @@
+<component name="ProjectRunConfigurationManager">
+  <configuration default="false" name="AgregacionApplication" type="SpringBootApplicationConfigurationType" factoryName="Spring Boot" nameIsGenerated="true">
+    <module name="Module-Agregacion" />
+    <option name="SPRING_BOOT_MAIN_CLASS" value="ar.utn.ba.ddsi.grupo24.MetaMapa.Agregacion.AgregacionApplication" />
+    <extension name="coverage">
+      <pattern>
+        <option name="PATTERN" value="ar.utn.ba.ddsi.grupo24.MetaMapa.Agregacion.*" />
+        <option name="ENABLED" value="true" />
+      </pattern>
+    </extension>
+    <method v="2">
+      <option name="Make" enabled="true" />
+    </method>
+  </configuration>
+</component>

@@ -1,0 +1,32 @@
+<component name="ProjectRunConfigurationManager">
+  <configuration default="false" name="FuenteDinamicaApplication" type="SpringBootApplicationConfigurationType" factoryName="Spring Boot" nameIsGenerated="true">
+    <option name="ALTERNATIVE_JRE_PATH" value="17" />
+    <option name="ALTERNATIVE_JRE_PATH_ENABLED" value="true" />
+    <module name="Module-FuenteDinamica" />
+    <option name="SPRING_BOOT_MAIN_CLASS" value="ar.utn.ba.ddsi.grupo24.MetaMapa.FuenteDinamica.FuenteDinamicaApplication" />
+    <method v="2">
+      <option name="Make" enabled="true" />
+    </method>
+  </configuration>
+  <configuration default="false" name="FuenteDinamicaApplication" type="SpringBootApplicationConfigurationType" factoryName="Spring Boot">
+    <option name="FRAME_DEACTIVATION_UPDATE_POLICY" value="UpdateClassesAndResources" />
+    <module name="Module-FuenteDinamica" />
+    <option name="SPRING_BOOT_MAIN_CLASS" value="ar.utn.ba.ddsi.grupo24.MetaMapa.FuenteDinamica.FuenteDinamicaApplication" />
+    <method v="2">
+      <option name="Make" enabled="true" />
+    </method>
+  </configuration>
+  <configuration default="false" name="FuenteDinamicaApplication" type="SpringBootApplicationConfigurationType" factoryName="Spring Boot" nameIsGenerated="true">
+    <module name="Module-FuenteDinamica" />
+    <option name="SPRING_BOOT_MAIN_CLASS" value="ar.utn.ba.ddsi.grupo24.MetaMapa.FuenteDinamica.FuenteDinamicaApplication" />
+    <extension name="coverage">
+      <pattern>
+        <option name="PATTERN" value="ar.utn.ba.ddsi.grupo24.MetaMapa.FuenteDinamica.*" />
+        <option name="ENABLED" value="true" />
+      </pattern>
+    </extension>
+    <method v="2">
+      <option name="Make" enabled="true" />
+    </method>
+  </configuration>
+</component>

@@ -1,0 +1,31 @@
+package ar.utn.ba.ddsi.grupo24.MetaMapa.Agregacion.services.impl;
+
+import ar.utn.ba.ddsi.grupo24.MetaMapa.Agregacion.dtos.input.FiltroInputDTO;
+import ar.utn.ba.ddsi.grupo24.MetaMapa.Agregacion.models.repositories.ICriterioDePertenenciaRepositoryJPA;
+import ar.utn.ba.ddsi.grupo24.MetaMapa.Agregacion.services.IFiltroService;
+import org.springframework.stereotype.Service;
+
+@Service
+public class FiltroService implements IFiltroService {
+
+    public final ICriterioDePertenenciaRepositoryJPA filtroRepo;
+
+    public FiltroService(ICriterioDePertenenciaRepositoryJPA filtroRepo) {
+        this.filtroRepo = filtroRepo;
+    }
+
+    @Override
+    public CriterioDePertenencia crearFiltro(FiltroInputDTO dto) {
+        return switch (dto.getTipo()) {
+            case "categoria" -> {
+                CriterioDePertenencia filtro = new CriterioPorCategoria(dto.getLlave());
+                yield filtroRepo.save(filtro);
+            }
+            case "titulo" -> {
+                CriterioDePertenencia filtro1 = new CriterioPorTitulo(dto.getLlave());
+                yield filtroRepo.save(filtro1);
+            }
+            default -> throw new IllegalArgumentException("Tipo de filtro no válido: " + dto.getTipo());
+        };
+    }
+}

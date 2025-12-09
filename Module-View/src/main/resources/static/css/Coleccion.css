@@ -1,0 +1,368 @@
+body{
+
+    justify-content: center;
+    align-items: center;
+    font-family: 'DM Sans', sans-serif;
+}
+
+
+.Cuerpo{
+    /* border: 2px solid black; */       /* Sirve para ver hasta donde llega */
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+    width: 100%;
+    height: 1000px;
+    background-color: #FFFFFF;
+}
+
+.Coleccion{
+    justify-content: center;
+    align-items: center;
+    height: 800px;
+    width: 450px;
+    border: 2px solid #a3cccf;
+    border-radius: 10px;
+    margin-left: 300px;
+    margin-top: 30px;
+    padding: 20px;
+}
+
+.Titulo{
+    border-bottom: 2px solid #a3cccf;
+    margin-bottom: 10px;
+    font-size: 40px;
+    padding-bottom: 12px;
+}
+
+.Boton{
+    background-color: #a3cccf;
+    color: black;
+    border: none;
+    border: 2px solid #a3cccf;
+    text-align: center;
+    display: inline-block;
+    font-size: 16px;
+    margin-top: 15px;
+    border-radius: 7px;
+    cursor: pointer;  
+    height: 35px;
+}
+
+#boton-lista{
+    margin-left: 10px;
+}
+
+.Origenes{
+    font-size: 20px;
+    margin-top: 30px;
+    flex-direction: row;
+    display: flex;
+    justify-content: space-between;
+    text-align: right;
+}
+
+#titulo-origenes{
+    font-weight: bold; 
+    text-align: left;
+    display: flex;
+    font-size: 25px;
+}
+
+.Mapa{
+    /* border: 2px solid red; */  /* Es para ver hasta donde llega */
+    height: 800px;
+    width: 830px;
+    display: flex;
+    margin-top: 30px;
+    margin-left: 20px;
+    border-radius: 10px;
+    position: relative;
+}
+
+#google-maps{
+    border-radius: 10px;
+    z-index: 1;
+}
+
+.Hecho{
+    display: flex;
+    flex-direction: row;
+    width: 400px;
+    height: 120px;
+    /* border: 2px solid black; */       /* Sirve para ver hasta donde llega */
+    gap: 10px;
+    margin-bottom: 10px;
+    margin-top: 25px;
+    position: relative;
+}
+
+.Hecho::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -12px;
+    width: 100%;
+    height: 1px;
+    background-color: #e1e1e1;
+}
+
+
+.Imagen-Hecho{
+    height: 120px;
+    width: 120px;
+    object-fit: cover; /* corta o ajusta proporcionalmente */
+    border-radius: 10px;
+    display: flex;
+}
+
+#Lista-Hechos ul {
+    padding-left: 0;
+    list-style-type: none;
+}
+
+.titulo-hecho{
+    font-size: 20px;
+    font-weight: bold;
+    margin-top: 10px;
+
+    /* control de ancho dentro del flex */
+    max-width: 100%;          /* se adapta al ancho disponible */
+    overflow: hidden;
+    text-overflow: ellipsis;
+
+    /* multi-line ellipsis (2 líneas). Soporta la mayoría de navegadores webkit y modernos */
+    display: -webkit-box;
+    -webkit-line-clamp: 2;    /* máximo 2 líneas */
+    -webkit-box-orient: vertical;
+
+    /* fallback / compatibilidad */
+    white-space: normal;
+    word-break: break-word;   /* partir palabras largas */
+}
+
+.info{
+    font-size: 15px;
+    color: gray
+}
+
+.Texto-Hecho {
+    display: flex;
+    flex-direction: column;
+    justify-content: center; /* Opcional, para centrar verticalmente */
+}
+
+.Boton-inactivo {
+    background-color: #ffffff;
+    color: black;
+    border: 2px solid #dbdbdb;
+    text-align: center;
+    display: inline-block;
+    font-size: 16px;
+    margin-top: 15px;
+    border-radius: 7px;
+    cursor: pointer;  
+    height: 35px;
+}
+
+#Boton-Filtros{
+     position: absolute;
+     top: 15px;
+     left: 50px;
+     z-index: 1010;
+     background-color: #147aef;
+     border-radius: 10px;
+     border: none;
+     padding: 8px 14px;
+     display: flex;
+     align-items: center;
+     gap: 8px;
+     box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+     cursor: pointer;
+     font-weight: 500;
+     transition: background-color 0.2s ease;
+     color: white;
+ }
+
+ .ventana-filtros{
+    height: 500px;
+    width: 600px;
+    background-color: #ffffff;
+    border-radius: 10px;
+    padding: 20px 30px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+    text-align: center;
+    border: 2px solid #a3cccf;
+ }
+
+ /* Overlay oscuro */
+ .overlay {
+     position: fixed;
+     top: 0;
+     left: 0;
+     width: 100vw;
+     height: 100vh;
+     background-color: rgba(0, 0, 0, 0.5);
+     display: none;
+     justify-content: center;
+     align-items: center;
+     z-index: 2000;
+ }
+
+#titulo-filtros{
+    font-weight: bold;
+    border-bottom: 3px solid #a3cccf;
+    padding-bottom:10px;
+}
+
+.grilla-filtros {
+  display: grid;
+  grid-template-columns: 180px 1fr; /* columna 1 para etiquetas, 2 para inputs */
+  row-gap: 30px;
+  column-gap: 100px;
+  align-items: center;   /* centra verticalmente cada fila */
+  /*justify-items: center; *//* centra horizontalmente el contenido en su columna */
+  margin: 20px 10px 20px 10px;
+}
+
+.grilla-filtros label {
+  font-weight: 500;
+  text-align: left;
+}
+
+.grilla-filtros input[type="text"],
+.grilla-filtros select{
+  text-align: center;
+  width: 50%;
+  padding: 6px 8px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+}
+
+.grilla-filtros input[type="date"]{
+  text-align: center;
+  width: 30%;
+  padding: 6px 8px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+}
+
+#filtrar{
+  background-color: #147aef;
+  color: white;
+  font-weight: bold;
+  border: none;
+  border-radius: 6px;
+  padding: 10px;
+  cursor: pointer;
+  transition: background-color 0.2s;
+  margin-top: 10px;
+  width:100px;
+}
+
+#filtrar:hover {
+  background-color: #a3cccf;
+}
+
+.rango-fechas {
+  display: flex;
+  gap: 10px;
+}
+
+.texto-filtro{
+    font-size: 18px;
+}
+
+/* ===== Toggle Switch ===== */
+.switch {
+  position: relative;
+  display: inline-block;
+  width: 46px;
+  height: 26px;
+}
+
+.switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.slider {
+  position: absolute;
+  cursor: pointer;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: #ccc;
+  transition: 0.4s;
+  border-radius: 26px;
+}
+
+.slider:before {
+  position: absolute;
+  content: "";
+  height: 18px;
+  width: 18px;
+  left: 4px;
+  bottom: 4px;
+  background-color: white;
+  transition: 0.4s;
+  border-radius: 50%;
+}
+
+/* Cuando está activado */
+.switch input:checked + .slider {
+  background-color: #147aef;
+}
+
+.switch input:checked + .slider:before {
+  transform: translateX(20px);
+}
+
+/*Para sacar las comas entre Origenes*/
+.inline-list li::after {
+    content: "";
+}
+
+/*Le saca lo azul y subrayado de la etiqueta <a>*/
+.Texto-Hecho a {
+    text-decoration: none;
+    color: inherit;
+}
+
+.Texto-Hecho a:hover {
+    text-decoration: underline; /* opcional: subraya solo al pasar el mouse */
+}
+
+ /*Scroll de Lista de Hechos */
+ /* Contenedor scrolleable de hechos */
+ #Lista-Hechos .scroll-hechos {
+     max-height: 600px;      /* Altura obvio */
+     overflow-y: auto;       /* Activa el scroll vertical */
+     overflow-x: hidden;     /* Evita scroll horizontal */
+     /*padding-right: 10px;*/    /* Da espacio para la barra */
+ }
+
+/* Si la queremos visible*/
+
+ /* Hace la scrollbar más linda (Chrome, Edge, Opera) */
+
+/* #Lista-Hechos .scroll-hechos::-webkit-scrollbar {
+     width: 5px;
+ }
+
+ #Lista-Hechos .scroll-hechos::-webkit-scrollbar-track {
+     background: #f0f0f0;
+     border-radius: 10px;
+ }
+
+ #Lista-Hechos .scroll-hechos::-webkit-scrollbar-thumb {
+     background: #a3cccf;
+     border-radius: 10px;
+ }*/
+
+/*Barra Invisible */
+#Lista-Hechos .scroll-hechos::-webkit-scrollbar {
+    display: none;        /* Oculta scrollbar en Chrome/Edge/Opera */
+}

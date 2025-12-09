@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org" th:replace="~{Layout/Layout ::html}">
+
+<!--CSS Personalizado-->
+<th:block th:fragment="headExtra">
+    <link rel="stylesheet" th:href="@{/css/Administrador.css}">
+</th:block>
+
+<th:block th:fragment="contenido">
+    <main>
+        <!-- Control panel lado Izquierdo -->
+        <div class="d-flex">
+            <section class="bg-light p-3 shadow rounded d-flex flex-column gap-3 mt-4"
+                     style="min-width: 220px; height: 60vh;">
+                <button class="btn btn-primary mb-2 mt-2">Usuarios</button>
+                <button class="btn btn-primary mb-2">Hechos</button>
+                <button class="btn btn-primary mb-2">Colecciones</button>
+                <button class="btn btn-primary  mb-2">Solicitudes de Eliminación</button>
+            </section>
+
+            <!-- Contenido a la Derecha -->
+            <section class="container">
+
+                <div>
+                    <h2 class="p-2 mt-4" style="font-size: 40px;">Estadísticas</h2>
+
+                    <!-- Contenedor de Estadisticas -->
+
+                    <div>
+
+                        <!-- Usuarios Registrados -->
+                        <div class="d-flex me-1 m-2">
+                            <i class="fa-solid fa-user"></i>
+                            <h6>Usuarios registrados: 40</h6>
+                        </div>
+
+                        <!-- Hechos Registrados -->
+                        <div class="d-flex me-1 m-2">
+                            <i class="fa-solid fa-sheet-plastic"></i>
+                            <h6>Hechos registrados:1505</h6>
+                        </div>
+
+                        <!-- Colecciones Creadas -->
+                        <div class="d-flex me-1 m-2">
+                            <i class="fa-solid fa-box"></i>
+                            <h6>Colecciones creadas:5</h6>
+                        </div>
+
+                        <!-- Solicitudes de Eliminación -->
+                        <div class="d-flex me-1 m-2">
+                            <i class="fa-solid fa-trash"></i>
+                            <h6>Solicitudes de eliminacion: 43</h6>
+                        </div>
+
+
+                    </div>
+                </div>
+
+
+
+                <!-- Estadisticas a futuro capaz -->
+
+
+                <br><br><br><br><br>
+
+
+                <div class="container d-flex flex-column gap-4">
+
+                    <div>
+                        <div class="border p-5" style="border-radius: 10px;">
+                            <h2>Solicitudes de eliminacion</h2>
+                            <div class="collection-slider-container">
+                                <div class="collection-slider-soli">
+
+                                    <!-- SOLICITUDES -->
+                                    <div th:each="soli : ${solicitudes}" class="collection-soli p-3 border rounded-1 d-flex flex-column gap-3 mx-2">
+                                        <div class="d-flex align-items-center gap-3">
+                                            <h5 class="m-0">Hecho:</h5>
+                                            <a th:href="@{'/hecho/' + ${soli.idHechoReportado}}" th:text="${soli.hechoTitulo}"><i class="fa-solid fa-link me-1"></i>Granizo en Bahía Blanca</a>
+                                        </div>
+
+                                        <h5>Solicitado por 50 usuarios/as</h5> <!--TODO esta hardcodeado, realmente donde iria esto en la solicitud? o en el hecho, es lo mismo solicitudes random que una seria?-->
+                                        <h6>Justificaciones:</h6>
+                                        <ul class="d-flex flex-column">
+
+                                            <li>
+                                                <blockquote class="border p-3 rounded blockquote fst-italic">
+                                                    <p class="small" th:text="${soli.descripcion}">"Justificación descripción"</p>
+                                                    <strong>
+                                                        <h6 th:text="${soli.idUsuario}">Anónimo</h6>
+                                                    </strong>
+                                                </blockquote>
+                                            </li>
+
+
+                                            <li>
+                                                <blockquote class="border p-3 rounded blockquote fst-italic">
+                                                    <p class="small" th:text="${soli.descripcion}">"Justificación descripción"</p>
+                                                    <strong>
+                                                        <h6 th:text="${soli.idUsuario}">Anónimo</h6>
+                                                    </strong>
+                                                </blockquote>
+                                            </li>
+                                            <li>
+                                                <blockquote class="border p-3 rounded blockquote fst-italic">
+                                                    <p class="small" th:text="${soli.descripcion}">"Justificación descripción"</p>
+                                                    <strong>
+                                                        <h6 th:text="${soli.idUsuario}">Anónimo</h6>
+                                                    </strong>
+                                                </blockquote>
+                                            </li>
+                                        </ul>
+                                        <div class="d-flex gap-3">
+                                            <button class="btn-aceptar-solicitud-eliminacion rounded w-50 text-white">
+                                                Aceptar
+                                            </button>
+                                            <button class="btn-eliminar-solicitud-eliminacion rounded w-50 text-white">
+                                                Eliminar
+                                            </button>
+                                        </div>
+
+                                    </div>
+
+                                </div>
+                            </div>
+                            <div class="d-flex justify-content-center">
+                                <button id="prevButtonSoli" class="p-3"><i
+                                        class="fa-solid fa-arrow-left"></i></button>
+                                <button id="nextButtonSoli" class="p-3"><i
+                                        class="fa-solid fa-arrow-right"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- HECHOS  -->
+                <div>
+                    <div class="border p-4 mb-5" style="border-radius: 10px;">
+                        <h2>Hechos</h2>
+                        <button id="btnSubirCsv" class="btn-crear-coleccion bg-primary text-white p-2 rounded mt-4">
+                            <i class="fa-solid fa-database me-1"></i>Importar CSV
+                        </button>
+
+                        <input type="file" id="inputCsv" accept=".csv" style="display: none;">
+
+
+                        <div class="collection-slider-container">
+
+                            <div class="collection-slider-hechos d-flex">
+                                <!-- HECHO 1 -->
+                                <div th:each="hecho : ${hechos}" class="collection-hechos p-3 rounded-1 d-flex flex-column gap-3">
+                                    <div class="card" style="width: 18rem;">
+                                        <img th:src="${hecho.paths_multimedia[0].url}" class="card-img-top" alt="...">
+                                        <div class="card-body">
+                                            <p class="card-text" th:text="${hecho.descripcion}">
+                                                Descripción del Hecho.
+                                            </p>
+                                        </div>
+                                        <button>Aprobar</button>
+                                        <button>Rechazar</button>
+                                        <button>Aceptar con modificaciones</button>
+                                    </div>
+
+                                </div>
+                            </div>
+                            <div class="d-flex justify-content-center">
+                                <button id="prevButtonHechos" class="p-3"><i
+                                        class="fa-solid fa-arrow-left"></i></button>
+                                <button id="nextButtonHechos" class="p-3"><i
+                                        class="fa-solid fa-arrow-right"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+        </section>
+        </div>
+    </main>
+
+    <script th:src="@{js/Administrador.js}"></script>
+
+    <script th:inline="javascript">
+        /*<![CDATA[*/
+        const fuenteEstaticaUrl = /*[[${@environment.getProperty('estatica.url')}]]*/ 'http://localhost:8082';
+        /*]]>*/
+    </script>
+</th:block>
+
+</html>

@@ -1,0 +1,12 @@
+<component name="ProjectRunConfigurationManager">
+  <configuration default="false" name="Run All" type="CompoundRunConfigurationType">
+    <toRun name="AgregacionApplication" type="SpringBootApplicationConfigurationType" />
+    <toRun name="AuthApplication" type="SpringBootApplicationConfigurationType" />
+    <toRun name="EstadisticasApplication" type="SpringBootApplicationConfigurationType" />
+    <toRun name="FuenteDinamicaApplication" type="SpringBootApplicationConfigurationType" />
+    <toRun name="FuenteEstaticaApplication" type="SpringBootApplicationConfigurationType" />
+    <toRun name="FuenteProxyApplication" type="SpringBootApplicationConfigurationType" />
+    <toRun name="ViewApplication" type="SpringBootApplicationConfigurationType" />
+    <method v="2" />
+  </configuration>
+</component>

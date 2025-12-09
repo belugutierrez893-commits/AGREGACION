@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org" th:replace="~{Layout/Layout ::html}">
+
+<!--CSS Personalizado-->
+<th:block th:fragment="headExtra">
+    <link rel="stylesheet" th:href="@{/css/AgregarHecho.css}">
+</th:block>
+
+
+<!-- Cuerpo -->
+<th:block th:fragment="contenido">
+    <main class="Cuerpo">
+
+        <form class="container" method="POST" th:action="@{/agregar-hecho/guardar}" enctype="multipart/form-data">
+            <div class="Formulario">
+
+                <h1 style="font-weight: bold; font-size: 50px; margin-left: 10px;">Agrega tu Hecho</h1>
+
+                <!-- Cada sector a rellenar para el formulario -->
+                <div class="formulario">
+                    <label for="input-titulo">Título del Hecho</label>
+                    <input id="input-titulo" name="titulo" type="text" class="form-control"
+                           placeholder="Ingrese el titulo del hecho" style="width: 100%;" required>
+                </div>
+
+                <div class="formulario">
+                    <label for="input-descripcion">Descripción</label>
+                    <input id="input-descripcion" name="descripcion" type="text" class="form-control"
+                           placeholder="Ingrese una descripción del hecho" style="width: 100%;" required>
+                </div>
+
+                <div class="formulario">
+                    <label for="input-categoria">Categoría</label>
+                    <input id="input-categoria" name="categoria" type="text" class="form-control"
+                           placeholder="Ingrese una o más categorias sobre su hecho" style="width: 100%;" required>
+                </div>
+
+                <div class="formulario">
+                    <label for="input-ubicacion">Ubicación</label>
+                    <input id="input-ubicacion" name="ubicacion" type="text" class="form-control"
+                           placeholder="Seleccionar en mapa" onclick="abrirModal()" readonly
+                           style="cursor:pointer;">
+                </div>
+
+                <input type="hidden" id="coord-lat" name="latitud">
+                <input type="hidden" id="coord-lng" name="longitud">
+
+                <div class="formulario">
+                    <label for="input-fecha">Fecha</label>
+                    <p> Ingrese cuando ocurrio su hecho</p>
+                    <input id="input-fecha" name="fechaHecho" type="date" required>
+                </div>
+
+                <button type="submit" class="boton">Subir Hecho</button>
+
+            </div>
+
+            <div class="Multimedia">
+                <label for="input-archivo" style="font-size: 35px;">Multimedia</label>
+                <p> Agregue una o más imagenes o videos que representen su hecho </p>
+                <!-- <input type="file" class="form-control" style="width: 100%;" multiple> -->
+                <!-- Basico quiero que haya un cuadrado gris con un simbolo más en el medio -->
+                <div class="file-upload">
+                    <input id="input-archivo" name="archivos" type="file" class="file-input" multiple>
+                    <div class="upload-box">
+                        <span class="plus-symbol">+</span>
+                    </div>
+                </div>
+            </div>
+        </form>
+
+        <!-- Modal de selección de ubicación -->
+        <div id="ModalMapa" class="modal-mapa hidden">
+
+            <div class="modal-mapa-contenido">
+
+                <span class="cerrar-mapa" th:onclick="cerrarModal()">&times;</span>
+
+                <h2>Selecciona la ubicación</h2>
+
+                <div id="mapHechos" style="height: 400px; width: 100%;"></div>
+                <!--Para Guardar las coordenadas-->
+
+                <th:block
+                        th:insert="~{Fragments/MapaFragment :: MapaFragmentJS(${hechos} ?: ${null}, 'mapHechos', 'CartoDB.Voyager', true)}">
+                </th:block>
+
+                <button type="button" class="btn-confirmar-ubicacion">Confirmar Ubicación</button>
+
+
+            </div>
+        </div>
+
+        <!--Scripts-->
+        <script th:inline="javascript">
+            /*<![CDATA[*/
+                // ruta absoluta resuelta por thymeleaf (funciona en ambas páginas)
+                window.RUTA_ICONO = /*[[@{/media/Marcador.png}]]*/ '/media/Marcador.png';
+            /*]]>*/
+        </script>
+
+        <script th:src="@{/js/AgregarHecho.js}"></script>
+
+    </main>
+
+</th:block>
+
+</html>

@@ -1,0 +1,228 @@
+@startuml
+
+class FuenteProxyMetaMapa {
+    hechos(): List<HechoOutputDTO>
+    obtenerHechos(): List<Hecho>
+    hechoToOutput(hecho: Hecho): HechoOutputDTO
+    colecciones(): List<ColeccionOutputDTO>
+    findHechosByColeccion(col: ColeccionInputDTO): List<HechoOutputDTO>
+    findHechosById(id: String): List<HechoOutputDTO>
+    coleccionToOutput(cidto: ColeccionInputDTO): ColeccionOutputDTO
+    solicitarEliminacion(solicitud: SolicitudEliminacionOutputDTO): String
+}
+
+class FuenteProxyDDSI {
+    email: String
+    password: String
+    --
+    obtenerHechos(): List<Hecho>
+    hechos(): List<HechoOutputDTO>
+    obtenerDesastres(): DesastreInputDTO
+    hechoToOutput(hecho: Hecho): HechoOutputDTO
+    hechoInputToHechoDomain(hin: HechoInputDTO): Hecho
+    getTokenAccess(): String
+    iniciar_sesion(): LoginInputDTO
+}
+
+abstract class FuenteProxy {
+    #client: WebClient
+    #uri: String
+    #tokenAccess: String
+
+    --
+    obtenerHechos(): List<Hecho>
+    hechoToOutput(hecho: Hecho): HechoOutputDTO
+    obtener(uri: String, clase: Class<T>): List<T>
+}
+
+interface Fuente {
+    getHechos(): List<Hecho>
+}
+
+interface CriterioDePertenencia {
+    cumpleCriterio(hecho: Hecho): Boolean
+}
+
+class CriterioCategoria {
+    categoria: String
+    --
+    cumpleCriterio(hecho: Hecho): Boolean
+}
+
+class CriterioPorFechaDeAcontecimiento {
+    desde: LocalDateTime
+    hasta: LocalDateTime
+    --
+    cumpleCriterio(hecho: Hecho): Boolean
+    isBetween(fechaDesde: LocalDateTime, fechaHasta: LocalDateTime, unaFecha: LocalDateTime): Boolean
+}
+
+class CriterioPorFechaDeReporte {
+    fecha_desde: LocalDateTime
+    fecha_hasta: LocalDateTime
+    --
+    cumpleCriterio(hecho: Hecho): Boolean
+}
+
+class CriterioPorUbicacion {
+    latitud: Double
+    longitud: Double
+    --
+    cumpleCriterio(hecho: Hecho): Boolean
+}
+
+class Categoria {
+    -nombre: String
+}
+
+class Coleccion {
+    -titulo: String
+    -descripcion: String
+    -fuente: Fuente
+    -criterio: CriterioDePertenencia
+}
+
+class ContenidoMultimedia {
+    -path: String
+}
+
+class CriterioCompuesto {
+    criterios: List<CriterioDePertenencia>
+    --
+    cumpleCriterio(hecho: Hecho): Boolean
+    agregarCriterio(nuevoCriterio: CriterioDePertenencia): void
+}
+
+class Hecho {
+    -titulo: String
+    -descripcion: String
+    -categoria: Categoria
+    -multimedia: ContenidoMultimedia
+    -origen: OrigenHecho
+    -ubicacion: Ubicacion
+    -fechaCarga: LocalDateTime
+    -fechaAcontecimiento: LocalDateTime
+    -eliminado: boolean = false
+}
+
+class LoginRequest {
+    -email: String
+    -password: String
+}
+
+enum OrigenHecho {
+    CARGA_MANUAL,
+    DATASET,
+    CONTRIBUYENTE
+}
+
+class Ubicacion {
+    longitud: Double
+    latitud: Double
+}
+
+class DesastreInputDTO {
+    current_page: Integer
+    data: List<HechoInputDTO>
+    first_page_url: String
+    from: Integer
+    last_page: Integer
+    last_page_url: String
+    next_page_url: String
+    path: String
+    per_page: Integer
+    prev_page_url: String
+    to: Integer
+    total: Integer
+}
+
+class LoginData {
+    -access_token: String
+    -token_type: String
+    -user: User
+}
+
+class LoginInputDTO {
+    -error: Boolean
+    -message: String
+    -data: LoginData
+}
+
+class User {
+    -id: Integer
+    -email: String
+    -name: String
+}
+
+class ColeccionInputDTO {
+    -titulo: String
+    -descripcion: String
+    -fuente: Fuente
+    -criterio: CriterioDePertenencia
+}
+
+class HechoInputDTO {
+    id: Integer
+    titulo: String
+    descripcion: String
+    categoria: String
+    latitud: Double
+    longitud: Double
+    fecha_hecho: String
+    created_at: String
+    updated_at: String
+}
+
+class ColeccionOutputDTO {
+    -titulo: String
+    -descripcion: String
+    -fuente: Fuente
+    -criterio: CriterioDePertenencia
+}
+
+class HechoOutputDTO {
+    -titulo: String
+    -descripcion: String
+    -categoria: Categoria
+    -ubicacion: Ubicacion
+    -fechaCarga: LocalDateTime
+    -fechaAcontecimiento: LocalDateTime
+}
+
+class SolicitudEliminacionOutputDTO {
+    -mensajeJustificativo: String
+    -hechoAEliminar: HechoOutputDTO
+}
+
+FuenteProxy <|-- FuenteProxyDDSI
+FuenteProxy <|-- FuenteProxyMetaMapa
+
+CriterioCategoria ..|> CriterioDePertenencia
+CriterioPorFechaDeAcontecimiento ..|> CriterioDePertenencia
+CriterioPorFechaDeReporte ..|> CriterioDePertenencia
+CriterioPorUbicacion ..|> CriterioDePertenencia
+
+CriterioCompuesto --> "*" CriterioDePertenencia
+Coleccion -> CriterioDePertenencia
+Coleccion -> Fuente
+
+Hecho --> Categoria
+Hecho --> ContenidoMultimedia
+Hecho --> OrigenHecho
+Hecho --> Ubicacion
+
+DesastreInputDTO --> "*" HechoInputDTO
+LoginData --> User
+LoginInputDTO --> LoginData
+
+ColeccionInputDTO --> Fuente
+ColeccionInputDTO --> CriterioDePertenencia
+ColeccionOutputDTO --> CriterioDePertenencia
+ColeccionOutputDTO --> Fuente
+
+HechoOutputDTO --> Categoria
+HechoOutputDTO --> Ubicacion
+
+SolicitudEliminacionOutputDTO --> HechoOutputDTO
+
+@enduml

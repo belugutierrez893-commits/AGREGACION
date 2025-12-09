@@ -1,0 +1,28 @@
+@startuml
+
+' Define entities
+entity "Hecho" as hecho {
+* id : INTEGER <<PK>>
+--
+titulo : TEXT NON NULL
+descripcion : TEXT
+categoria_nombre: VARCHAR(50) NON NULL
+contenido_data: VARCHAR()
+contenido_path: VARCHAR()
+origen: ENUM('DATASET', 'CARGA_MANUAL', 'CONTRIBUYENTE')
+longitud: DOUBLE
+latitud: DOUBLE
+fechaDeCarga: TIMESTAMP
+fechaDeAcontecimiento: TIMESTAMP
+eliminado: BOOLEAN
+}
+
+entity "hecho_multimedia" as mult {
+* id : INTEGER <<PK>>
+--
+path
+
+}
+
+
+@enduml

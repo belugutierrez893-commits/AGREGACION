@@ -1,0 +1,8 @@
+package ar.utn.ba.ddsi.grupo24.MetaMapa.Agregacion.models.repositories;
+
+
+import ar.utn.ba.ddsi.grupo24.MetaMapa.Agregacion.models.entities.FiltroHechos;
+import org.springframework.data.jpa.repository.JpaRepository;
+
+public interface IFiltroRepositoryJPA extends JpaRepository<FiltroHechos,Long> {
+}

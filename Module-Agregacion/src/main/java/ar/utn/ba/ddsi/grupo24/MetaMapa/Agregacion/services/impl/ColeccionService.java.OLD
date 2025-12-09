@@ -1,0 +1,200 @@
+package ar.utn.ba.ddsi.grupo24.MetaMapa.Agregacion.services.ColeccionService;
+
+import ar.utn.ba.ddsi.grupo24.MetaMapa.Agregacion.dtos.input.CreacionColeccionInputDTO;
+import ar.utn.ba.ddsi.grupo24.MetaMapa.Agregacion.dtos.output.ColeccionOutputDTO;
+import ar.utn.ba.ddsi.grupo24.MetaMapa.Agregacion.dtos.output.HechoOutputDTO;
+import ar.utn.ba.ddsi.grupo24.MetaMapa.Agregacion.dtos.output.ObtencionColeccionOutputDTO;
+import ar.utn.ba.ddsi.grupo24.MetaMapa.Agregacion.models.domain.Coleccion;
+import ar.utn.ba.ddsi.grupo24.MetaMapa.Agregacion.models.domain.FiltroHechos;
+import ar.utn.ba.ddsi.grupo24.MetaMapa.Agregacion.models.domain.Fuente;
+import ar.utn.ba.ddsi.grupo24.MetaMapa.Agregacion.models.domain.Hecho;
+import ar.utn.ba.ddsi.grupo24.MetaMapa.Agregacion.models.domain.CriterioDePertenencia.CriterioDePertenencia;
+import ar.utn.ba.ddsi.grupo24.MetaMapa.Agregacion.models.domain.CriterioDePertenencia.impl.CriterioPorCategoria;
+import ar.utn.ba.ddsi.grupo24.MetaMapa.Agregacion.models.domain.CriterioDePertenencia.impl.CriterioPorFecha;
+import ar.utn.ba.ddsi.grupo24.MetaMapa.Agregacion.models.domain.CriterioDePertenencia.impl.CriterioPorTitulo;
+import ar.utn.ba.ddsi.grupo24.MetaMapa.Agregacion.models.domain.ModoNavegacion.ModoNavegacion;
+import ar.utn.ba.ddsi.grupo24.MetaMapa.Agregacion.repositories.IColeccionRepositoryJPA;
+import ar.utn.ba.ddsi.grupo24.MetaMapa.Agregacion.repositories.ICriterioDePertenenciaRepositoryJPA;
+import ar.utn.ba.ddsi.grupo24.MetaMapa.Agregacion.repositories.ISolicitudEliminacionRepositoryJPA;
+import ar.utn.ba.ddsi.grupo24.MetaMapa.Agregacion.services.HechoService.IHechoService;
+import org.springframework.stereotype.Service;
+import org.springframework.web.reactive.function.client.WebClient;
+
+import java.util.*;
+import java.util.stream.Collectors;
+
+@Service
+public class ColeccionService implements IColeccionService {
+
+    private final WebClient webClient = WebClient.create();
+
+    public final IColeccionRepositoryJPA coleccionRepo;
+    public final ICriterioDePertenenciaRepositoryJPA filtroRepo;
+    public final IHechoService hechoService;
+    public final IFactoryColeccion factoryColeccion;
+    private ISolicitudEliminacionRepositoryJPA repoEliminados;
+
+    public ColeccionService(IColeccionRepositoryJPA coleccionRepo,
+                            ICriterioDePertenenciaRepositoryJPA filtroRepo,
+                            IHechoService hechoService,
+                            IFactoryColeccion factoryColeccion) {
+        this.coleccionRepo = coleccionRepo;
+        this.filtroRepo = filtroRepo;
+        this.hechoService = hechoService;
+        this.factoryColeccion = factoryColeccion;
+    }
+  //TODO
+    @Override
+    public List<ObtencionColeccionOutputDTO> obtenerColecciones(){
+        List<Coleccion> colecciones = this.coleccionRepo.findAll();
+        List<Hecho> hechosDeProxy = this.hechoService.traerDeFuente(Fuente.PROXY);
+        colecciones.forEach(c->c.agregarHechosQuePertenezcan(hechosDeProxy));
+
+        List<ObtencionColeccionOutputDTO> dtoOutputColecciones = colecciones.stream()
+                .map(this::dtoColeccion)
+                .collect(Collectors.toList());
+
+        return dtoOutputColecciones;
+    }
+
+    @Override
+    public ObtencionColeccionOutputDTO crearColeccion(CreacionColeccionInputDTO dto){
+        Coleccion coleccion = this.factoryColeccion.instanciarColeccion(dto);
+        List<Hecho> hechos = this.hechoService.findByEliminado(false);
+        coleccion.agregarHechosQuePertenezcan(hechos);
+        Coleccion coleccionFinal = this.coleccionRepo.save(coleccion);
+
+        return this.dtoColeccion(coleccionFinal);
+    }
+
+    @Override
+    public ObtencionColeccionOutputDTO actualizarColeccion(CreacionColeccionInputDTO dto, String handle){
+        Coleccion coleccion = this.coleccionRepo.findColeccionByHandle(handle);
+        //deberia poner por defecto null el id el handle de la entidad del dominio coleccion.
+        List<Hecho> hechos = this.hechoService.findByEliminado(false);
+        //filtraLosHechos
+        coleccion.agregarHechosQuePertenezcan(hechos);
+        Coleccion coleccionActualizada = this.coleccionRepo.save(coleccion);
+        return this.dtoColeccion(coleccionActualizada);
+    }
+
+    //analizar que informacion mostrar de filtros y hechos
+    public ObtencionColeccionOutputDTO dtoColeccion(Coleccion coleccion) {
+        ObtencionColeccionOutputDTO dto = new ObtencionColeccionOutputDTO();
+        dto.setHandle(coleccion.getHandle());
+        dto.setTitulo(coleccion.getTitulo());
+        dto.setDescripcion(coleccion.getDescripcion());
+        dto.setFuentesOrigen(coleccion.getFuentes());
+        dto.setHechos(coleccion.getHechos());
+        dto.setFiltros(coleccion.getCriterios());
+
+        return dto;
+    }
+
+    //aca tendria que ir el modo de navegacion
+    public void actualizarColecciones(){
+        List<Fuente> fuentesActualizables = List.of(Fuente.ESTATICA, Fuente.DINAMICA);
+        // Traer hechos de las fuentes "actualizables"
+        List<Hecho> hechosActualizados = new ArrayList<>();
+        //hechoService??
+        fuentesActualizables.forEach(f -> hechosActualizados.addAll(hechoService.traerDeFuente(f)));
+
+       this.coleccionRepo.findAll()
+               .forEach(c -> {
+                   c.agregarHechosQuePertenezcan(hechosActualizados);
+                   this.coleccionRepo.save(c);
+               });
+    }
+
+    public ObtencionColeccionOutputDTO obtenerColeccionEspecifica(String handle){
+        Coleccion coleccion = this.coleccionRepo.findColeccionByHandle(handle);
+        return this.dtoColeccion(coleccion);
+    }
+    public void eliminarColeccion(String handle){
+        this.coleccionRepo.deleteColeccionByHandle(handle);
+    }
+
+    public List<HechoOutputDTO> obtenerHechosDeColeccion(String handle){
+        Coleccion coleccion = this.coleccionRepo.findColeccionByHandle(handle);
+        List<Hecho> hechos =  coleccion.getHechos();
+        return hechos.stream()
+                .map(this::dtoHecho)
+                .collect(Collectors.toList());
+    }
+
+    public ObtencionColeccionOutputDTO modificarfuenteDeColeccion(String handle, String fuente, Boolean eliminar){
+        Coleccion coleccion = this.coleccionRepo.findColeccionByHandle(handle);
+        if(!eliminar){
+            coleccion.getFuentes().add(Fuente.valueOf(fuente));
+            return guardarFuenteModificada(coleccion);
+
+        }
+        coleccion.getFuentes().remove(Fuente.valueOf(fuente));
+        return guardarFuenteModificada(coleccion);
+
+    }
+    public ObtencionColeccionOutputDTO guardarFuenteModificada(Coleccion coleccion){
+        List<Hecho> hechos = this.hechoService.findByEliminado(false);
+        coleccion.agregarHechosQuePertenezcan(hechos);
+        Coleccion coleccionFinal = this.coleccionRepo.save(coleccion);
+        return this.dtoColeccion(coleccionFinal);
+    }
+    public HechoOutputDTO dtoHecho(Hecho h) {
+        HechoOutputDTO dto = new HechoOutputDTO();
+        dto.setId(h.getId());
+        dto.setExternalId(h.getExternalId());
+        dto.setTitulo(h.getTitulo());
+        dto.setDescripcion(h.getDescripcion());
+        dto.setCategoria(h.getCategoria());
+        dto.setPathMultimedia(h.getPathMultimedia());
+        dto.setFuente(h.getFuente());
+        dto.setLongitud(h.getLongitud());
+        dto.setLatitud(h.getLatitud());
+        dto.setFechaCarga(h.getFechaCarga());
+        dto.setIdUsuario(h.getId_Usuario());
+        dto.setFechaAcontecimiento(h.getFechaAcontecimiento());
+        dto.setEliminado(h.isEliminado());
+        return dto;
+    }
+
+    //API PUBLICA
+    ModoNavegacion modoNavegacion;
+
+    //navegacion curada o irrestricta segun el modo de navegacion
+    public List<HechoOutputDTO> navegarSegunModo(Coleccion coleccion)
+    {
+        return this.modoNavegacion.navegarHechos(coleccion);
+    }
+
+
+    @Override
+    public List<ColeccionOutputDTO> filtrarHechos(FiltroHechos filtro)
+    {
+        List<ColeccionOutputDTO> coleccionesFiltradas = new ArrayList<>();
+        for(Coleccion col: this.coleccionRepo.findAll())
+        {
+            List<Hecho> hechosFiltrados = col.getHechos().stream().filter(hecho -> this.cumpleFiltro(filtro, hecho)).toList();
+            ColeccionOutputDTO colResponse = new ColeccionOutputDTO();
+            colResponse.setHandle(col.getHandle());
+            colResponse.setNombre(col.getNombre());
+            colResponse.setDescripcion(col.getDescripcion());
+            colResponse.setFuentesOrigen(col.getFuentes());
+            colResponse.setHechos(hechosFiltrados);
+            colResponse.setFiltros(col.getCriterios());
+            coleccionesFiltradas.add(colResponse);
+        }
+        return coleccionesFiltradas;
+    }
+
+    private boolean cumpleFiltro(FiltroHechos filtro, Hecho h) {
+
+        //agrego filtros
+        List<CriterioDePertenencia> filtros = new ArrayList<>();
+        filtros.add(new CriterioPorCategoria(filtro.getCategoria()));
+        filtros.add(new CriterioPorTitulo(h.getTitulo()));
+        filtros.add(new CriterioPorFecha(filtro.getFecha_acontecimiento_desde(),filtro.getFecha_acontecimiento_hasta()));
+
+        //evaluo si el hecho pasa los filtros
+        return filtros.stream().allMatch(f -> f.cumpleFiltro(h));
+    }
+}

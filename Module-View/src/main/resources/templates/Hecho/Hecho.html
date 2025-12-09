@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html  lang="es" xmlns:th="http://www.thymeleaf.org" th:replace="~{Layout/Layout ::html}" >
+
+<!-- Fragment CSS específico -->
+<th:block th:fragment="headExtra">
+    <link rel="stylesheet" th:href="@{/css/Hecho.css}">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+
+    <!--Para el Carrusel-->
+    <script th:src="@{/js/Hecho.js}"></script>
+</th:block>
+
+<!-- Cuerpo -->
+<th:block th:fragment="contenido">
+    <script th:src="@{/js/MenuDesplegable.js}"></script>
+
+    <main class="Cuerpo">
+
+        <div class="Titulo">
+            <h1 th:text="${hecho.titulo}"></h1>
+            <div class="Menu-Container">
+                <button class="Menu-Button" title="Más opciones" onclick="toggleMenu(this)">
+                    <i class="bi bi-three-dots"></i>
+                </button>
+                <div class="Menu-Options">
+                    <button class="Menu-Option-Btn" onclick="abrirModalSolicitud()" style="border: none; background: white;">Solicitar eliminación</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="Container-Cuerpo">
+
+            <div class="Texto" th:text="${hecho.descripcion}"/>
+
+            <div class="Informacion">
+
+                <!-- Imagen -->
+                <img class="Imagen" th:src="${(hecho.paths_multimedia != null && !hecho.paths_multimedia.isEmpty())
+                ? hecho.paths_multimedia[0]
+                : '/media/no-image.png'}">
+
+                <!-- Datos -->
+                <div class="Datos">
+
+                    <!-- Items que aparecen -->
+                    <div class="item">
+                        <span class="label">categoría</span>
+                        <span class="value" th:text="${hecho.categoria}">categoría</span>
+                    </div>
+
+                    <div class="item">
+                        <span class="label">fecha de acontecimiento</span>
+                        <span class="value" th:text="${#temporals.format(hecho.fecha_acontecimiento, 'dd ''de'' MMMM ''de'' yyyy')}">20 de junio de 2007</span>
+                    </div>
+
+                    <div class="item">
+                        <span class="label">fecha de carga</span>
+                        <span class="value" th:text="${#temporals.format(hecho.fecha_carga, 'dd ''de'' MMMM ''de'' yyyy')}">15 de mayo de 2024</span>
+                    </div>
+
+                    <div class="item">
+                        <span class="label">fuente</span>
+                        <ul class="inline-list value" th:each="fuente : ${hecho.fuente}">
+                            <li><p th:text="${fuente}"></p>
+                        </ul>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+        <!-- Multimedia extra -->
+
+        <div class="Titulo" th:if="${hecho.paths_multimedia != null and hecho.paths_multimedia.size() > 1}">
+            <h2>Multimedia</h2>
+        </div>
+
+        <div th:if="${hecho.paths_multimedia != null and hecho.paths_multimedia.size() > 1}"
+             class="Multimedia">
+
+            <div class="Multimedia-Galeria">
+                <div th:each="media, iterStat : ${hecho.paths_multimedia}"
+                     th:if="${iterStat.index > 0}"
+                     class="Multimedia-Item">
+
+                    <img th:src="${media}" alt="Multimedia asociada"/>
+                </div>
+            </div>
+
+            <!--Controles Carrusel  -->
+            <button th:if="${hecho.paths_multimedia.size() > 5}" class="Carrusel-Btn Carrusel-Prev" id="prevBtn">
+                <i class="bi bi-chevron-left"></i>
+            </button>
+
+            <button th:if="${hecho.paths_multimedia.size() > 5}" class="Carrusel-Btn Carrusel-Next" id="nextBtn">
+                <i class="bi bi-chevron-right"></i>
+            </button>
+
+        </div>
+
+        <!-- Modal para imagen ampliada -->
+        <div id="ImagenModal" class="Imagen-Modal">
+            <span class="Cerrar-Modal">&times;</span>
+            <img class="Imagen-Modal-Contenido" id="ImagenModalContenido">
+        </div>
+
+
+        <!--Modal para Solicitudes de Eliminación-->
+        <div id="ModalSolicitud" class="Modal-Solicitud">
+            <div class="Modal-Solicitud-Contenido">
+
+                <span class="Cerrar-Solicitud" onclick="cerrarModalSolicitud()">&times;</span>
+
+                <h2>Solicitar eliminación</h2>
+
+                <form id="solicitudForm">
+                    <div class="form-group">
+                        <label for="nombre">Tu Nombre</label>
+                        <input type="text" id="nombre" class="form-control" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="motivo">Motivo</label>
+                        <textarea id="motivo" class="form-control" rows="4" minlength="500" required></textarea>
+                    </div>
+
+                    <button type="submit" class="btn-enviar">Enviar solicitud</button>
+                </form>
+
+            </div>
+        </div>
+
+        <!-- Ubicación del Hecho -->
+
+        <div class="Titulo">
+            <h2>Ubicación</h2>
+        </div>
+
+        <div id="mapHechos" class="Mapa"></div>
+        <th:block class="h-100 w-100" th:insert="~{Fragments/MapaFragment :: MapaFragmentJS(${hechos}, 'mapHechos', 'CartoDB.Voyager', false)}"></th:block>
+
+    </main>
+</th:block>
+</html>

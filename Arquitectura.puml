@@ -1,0 +1,49 @@
+@startuml
+'https://plantuml.com/component-diagram
+
+
+node ServicioAgregacion as "Servicio agregación" {
+   component "Agregación" as Agregacion
+   interface "API" as IAgregacion
+   Agregacion -left- IAgregacion
+
+}
+
+node FuenteProxy as "Fuente proxy" {
+   component "Fuente" as Proxy
+   interface "API" as IProxy
+   Proxy -left- IProxy
+}
+
+node FuenteEstatica as "Fuente estática" {
+    component "Fuente" as Estatica
+    interface "API" as IEstatica
+    Estatica -left- IEstatica
+    artifact "dataset"
+    Estatica --> "dataset"
+
+}
+
+node FuenteDinamica as "Fuente dinámica" {
+    component "Fuente" as Dinamica
+    interface "API" as IDinamica
+    Dinamica -left- IDinamica
+}
+
+cloud "servicio externo" {
+}
+
+database "Hechos, Colecciones, solicitudes y filtros" {
+
+}
+
+database "Hechos"
+
+Proxy -- "servicio externo"
+Dinamica --> "Hechos"
+Agregacion --> "Hechos, Colecciones, solicitudes y filtros"
+Agregacion --( IEstatica
+Agregacion --( IProxy
+Agregacion --( IDinamica
+
+@enduml

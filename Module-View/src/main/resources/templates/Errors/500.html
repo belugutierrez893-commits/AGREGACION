@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html  lang="es" xmlns:th="http://www.thymeleaf.org" th:replace="~{Layout/Layout ::html}" >
+
+    <!-- Fragment CSS específico -->
+    <th:block th:fragment="headExtra">
+        <link rel="stylesheet" th:href="@{/css/500.css}">
+    </th:block>
+
+    <!-- Contenido principal -->
+    <th:block th:fragment="contenido">
+        <main class="internal-error-body">
+            <img th:src="@{/media/500Logo.png}" class="internal-error-logo" alt="internal server error logo">
+            <img th:src="@{/media/500Text.png}" class="internal-error-heading" alt="internal server error heading">
+
+            <p th:text="${mensaje} ?:'Internal Server Error'" class="internal-error-text"></p>
+
+            <button class="btn btn-primary" style="background-color: #147aef; margin-top:20px; width:170px; font-size:20px;" th:onclick="|window.location.href='@{/home}'|">
+                Volver al Inicio
+            </button>
+
+        </main>
+    </th:block>
+
+</html>

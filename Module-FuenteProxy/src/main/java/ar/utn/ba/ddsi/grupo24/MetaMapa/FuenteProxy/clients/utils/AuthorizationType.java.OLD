@@ -1,0 +1,7 @@
+package ar.utn.ba.ddsi.grupo24.MetaMapa.FuenteProxy.clients.utils;
+
+public enum AuthorizationType {
+    BASIC, // USERNAME:PASSWORD
+    BEARER, //TOKENS
+    NONE
+}

@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org" th:replace="~{Layout/Layout ::html}">
+
+<!--CSS Personalizado-->
+<th:block th:fragment="headExtra">
+    <link rel="stylesheet" th:href="@{/css/EditarHecho.css}">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+
+</th:block>
+
+<th:block th:fragment="contenido" class="bg-light p-5">
+
+    <main class="container bg-white p-5 rounded shadow-sm mt-4" style="max-width: 900px;">
+
+        <h1 class="mb-4" th:text="${hechoDto.id == null ? 'Crear Hecho' : 'Editar Hecho'}"></h1>
+
+        <form id="idFormHecho"
+              th:action="@{/hecho/{id}/editar/guardar(id=${hechoDto.id})}"
+              th:object="${hechoDto}"
+              method="post">
+        <!--  enctype="multipart/form-data"-->
+
+
+       <input type="hidden" th:field="*{id}"/>
+
+       <!-- INFORMACIÓN BÁSICA -->
+            <div class="row mb-4">
+                <div class="col-md-4">
+                    <h5 class="settings-label">Información básica</h5>
+                </div>
+
+                <div class="col-md-8">
+                    <div class="mb-4">
+                        <label for="titulo" class="form-label fw-bold">Título <span class="text-danger">*</span></label>
+                        <input id="titulo" type="text" class="form-control"
+                               th:field="*{titulo}"
+                               placeholder="Ingrese un título" required>
+                    </div>
+
+                    <div class="mb-4">
+                        <label for="descripcion" class="form-label fw-bold">Descripción</label>
+                        <textarea id="descripcion" class="form-control"
+                                  rows="4"
+                                  placeholder="Descripción del hecho"
+                                  th:field="*{descripcion}"></textarea>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section-divider"></div>
+
+            <!-- CATEGORÍA Y UBICACIÓN -->
+            <div class="row mb-4">
+                <div class="col-md-4">
+                    <h5 class="settings-label">Categoría y Ubicación</h5>
+                </div>
+
+                <div class="col-md-8">
+
+                    <!-- Categoría -->
+                    <div class="mb-4">
+                        <label class="form-label fw-bold">Categoría</label>
+                        <input type="text" class="form-control"
+                               placeholder="Ej. Historia, Arte, Política..."
+                               th:field="*{categoria}">
+                    </div>
+
+                    <!-- Ubicación -->
+                    <div class="mb-4">
+                        <label class="form-label fw-bold">Ubicación (Opcional)</label>
+
+                        <input id="input-ubicacion" type="text" class="form-control"
+                               onclick="abrirModal()" readonly style="cursor:pointer;"
+                               th:value="${hechoDto.ubicacion != null ? '(' + hechoDto.ubicacion.latitud + ', ' + hechoDto.ubicacion.longitud + ')' : ''}"
+                               placeholder="Seleccionar en mapa">
+
+                        <input type="hidden" id="coord-lat" name="latitud" th:value="${hechoDto.ubicacion.latitud}">
+                        <input type="hidden" id="coord-lng" name="longitud" th:value="${hechoDto.ubicacion.longitud}">
+                    </div>
+                </div>
+            </div>
+
+            <div class="section-divider"></div>
+
+            <!-- FECHAS -->
+            <div class="row mb-4">
+                <div class="col-md-4">
+                    <h5 class="settings-label">Fechas</h5>
+                </div>
+
+                <div class="col-md-8">
+                    <div class="mb-4">
+                        <label class="form-label fw-bold">Fecha del acontecimiento</label>
+                        <input type="datetime-local" class="form-control"
+                               th:field="*{fecha_acontecimiento}"
+                               th:value="${hechoDto.fecha_acontecimiento != null ?
+                                #temporals.format(hechoDto.fecha_acontecimiento, 'yyyy-MM-dd''T''HH:mm') : null}">
+
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="form-label fw-bold">Fecha de carga</label>
+                        <input type="datetime-local" class="form-control"
+                               th:field="*{fecha_carga}"
+                               th:value="${hechoDto.fecha_carga != null ?
+                                #temporals.format(hechoDto.fecha_carga, 'yyyy-MM-dd''T''HH:mm') : null}">
+
+                    </div>
+                </div>
+            </div>
+
+            <div class="section-divider"></div>
+
+            <!-- MULTIMEDIA -->
+            <div class="row mb-4">
+                <div class="col-md-4">
+                    <h5 class="settings-label">Multimedia</h5>
+                </div>
+
+                <div class="col-md-8">
+
+                    <!-- Mostrar Multimedia Existente -->
+                    <div class="mb-3">
+                        <label class="fw-bold">Archivos actuales</label>
+
+                        <div class="multimedia-grid mt-2">
+                            <th:block th:with="TipoMult=${T(ar.utn.ba.ddsi.grupo24.MetaMapa.View.dtos.TipoMultimedia)}">
+                                <th:block th:each="archivo : ${hechoDto.paths_multimedia}">
+                                    <div class="media-item">
+
+                                        <img th:if="${archivo.tipo == TipoMult.IMAGEN}"
+                                             th:src="${archivo.url}" class="media-preview"/>
+
+                                        <video th:if="${archivo.tipo == TipoMult.VIDEO}"
+                                               class="media-preview" controls>
+                                            <source th:src="${archivo.url}">
+                                        </video>
+
+                                        <a th:href="@{/multimedia/eliminar(url=${archivo.url})}"
+                                           class="btn btn-sm btn-danger mt-2">
+                                            <i class="bi bi-trash"></i>
+                                        </a>
+
+                                    </div>
+                                </th:block>
+                            </th:block>
+                        </div>
+                    </div>
+
+
+
+                </div>
+            </div>
+                    <!-- BOTONES -->
+            <div class="row">
+                <div class="col-md-8 offset-md-4">
+                    <button type="submit" class="btn btn-primary">Guardar</button>
+                    <a th:href="@{/hechos}" class="btn btn-outline-secondary ms-2">Cancelar</a>
+                </div>
+            </div>
+
+        </form>
+
+        <!--Modal para seleccion de ubicación en Mapa-->
+        <div id="ModalMapa" class="modal-mapa hidden">
+            <div class="modal-mapa-contenido">
+                <span class="cerrar-mapa" onclick="cerrarModal()">&times;</span>
+                <h2>Selecciona la ubicación</h2>
+                <div id="mapHechos" style="height: 400px; width: 100%;"></div>
+
+                <th:block th:insert="~{Fragments/MapaFragment :: MapaFragmentJS(${hechos} ?: ${null}, 'mapHechos', 'CartoDB.Voyager', true)}"></th:block>
+
+                <button type="button" class="btn-confirmar-ubicacion">Confirmar Ubicación</button>
+            </div>
+        </div>
+
+
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+
+    <!--Reutilizo para el mapa -->
+    <script th:inline="javascript">
+        /*<![CDATA[*/
+            // ruta absoluta resuelta por thymeleaf (funciona en ambas páginas)
+            window.RUTA_ICONO = /*[[@{/media/Marcador.png}]]*/ '/media/Marcador.png';
+        /*]]>*/
+    </script>
+
+    <script th:src="@{/js/AgregarHecho.js}"></script>
+
+</th:block>
+
+</html>
